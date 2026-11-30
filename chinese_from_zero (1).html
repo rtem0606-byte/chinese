@@ -1,0 +1,3839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Китайский с нуля — Уютный тренажёр 汉语入门</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --bg-subtle: #EFEAE0;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF8F4;
+      --text: #2A2724;
+      --text-muted: #6B655D;
+      --text-light: #968F85;
+      --border: #E5DFD3;
+      --border-strong: #D6CEBF;
+
+      --primary: #3B6D5C;
+      --primary-hover: #2E5749;
+      --primary-soft: #E7F1ED;
+      --primary-border: #C3DDD3;
+
+      --accent: #C75B46;
+      --accent-hover: #AA4835;
+      --accent-soft: #FBECE9;
+      --accent-border: #F1C9C1;
+
+      --amber: #B27B22;
+      --amber-soft: #FBF3E2;
+      --amber-border: #EEDBB1;
+
+      --blue: #466B8C;
+      --blue-soft: #E9F0F6;
+
+      --shadow-sm: 0 2px 8px rgba(42, 39, 36, 0.04);
+      --shadow-md: 0 8px 24px rgba(42, 39, 36, 0.06);
+      --shadow-lg: 0 16px 40px rgba(42, 39, 36, 0.09);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1B1A18;
+      --bg-subtle: #23211E;
+      --surface: #262420;
+      --surface-soft: #2E2B26;
+      --text: #EDE8E0;
+      --text-muted: #ABA49A;
+      --text-light: #7E776E;
+      --border: #39352F;
+      --border-strong: #4A453D;
+
+      --primary: #63A38C;
+      --primary-hover: #76B8A0;
+      --primary-soft: #1F322B;
+      --primary-border: #2F4F43;
+
+      --accent: #E07A66;
+      --accent-hover: #EC8F7D;
+      --accent-soft: #3A231F;
+      --accent-border: #59352F;
+
+      --amber: #DFAA54;
+      --amber-soft: #362C1C;
+      --amber-border: #534329;
+
+      --blue: #7FA7CA;
+      --blue-soft: #1E2A36;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 500;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .seal {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-zh);
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(199, 91, 70, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 16px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 1;
+      min-width: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: color-mix(in srgb, var(--surface) 50%, transparent);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active .tab-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlide 0.26s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reusable Cards & Banners */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .guide-content h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .guide-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(59, 109, 92, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--text-light);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .btn-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-accent-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .btn-accent-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .audio-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .audio-btn.speaking {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    /* ================= SECTION 0: START / GUIDE ================= */
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: 24px;
+      top: 10px;
+      font-family: var(--font-zh);
+      font-size: 120px;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0.06;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      max-width: 680px;
+    }
+
+    .hero-card p {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-zh {
+      font-family: var(--font-zh);
+      font-size: 26px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .pillar-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .pillar-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .pillar-example {
+      margin-top: auto;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Roadmap Checklist */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      transition: all 0.2s ease;
+    }
+
+    .roadmap-item.done {
+      border-color: var(--primary-border);
+      background: color-mix(in srgb, var(--primary-soft) 35%, var(--surface));
+    }
+
+    .roadmap-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roadmap-item.done .step-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .roadmap-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .roadmap-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .sound-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* ================= SECTION 1: TONES ================= */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tones-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tone-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tone-card.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .tone-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tone-zh {
+      font-family: var(--font-zh);
+      font-size: 38px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .tone-py {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tone-meaning {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tone-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      width: 100%;
+    }
+
+    .tone-svg {
+      width: 100%;
+      max-width: 110px;
+      height: 46px;
+    }
+
+    /* Mini Tone Ear Trainer */
+    .ear-trainer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ear-left h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ear-left p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .ear-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ear-choice {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .ear-choice:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .ear-choice.correct {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .ear-choice.wrong {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .ear-feedback {
+      width: 100%;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 20px;
+      color: var(--text-muted);
+    }
+
+    /* ================= SECTION 2: FLASHCARDS ================= */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .fc-stage {
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+
+    .fc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-new {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .status-known {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .status-review {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .flip-scene {
+      perspective: 1200px;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .fc-cat-badge {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .fc-front-zh {
+      font-family: var(--font-zh);
+      font-size: 76px;
+      line-height: 1.15;
+      color: var(--text);
+      margin: 12px 0 6px;
+    }
+
+    .fc-front-py {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 30px;
+      margin-bottom: 16px;
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 16px;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .fc-back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fc-back-word {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fc-back-zh {
+      font-family: var(--font-zh);
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .fc-back-py {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .fc-back-ru {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 0 8px;
+    }
+
+    .fc-mnemonic {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .fc-example {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fc-ex-zh {
+      font-family: var(--font-zh);
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .fc-ex-py {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .fc-ex-ru {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .fc-actions {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .fc-srs-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-light);
+      margin-top: 10px;
+    }
+
+    .vocab-overview {
+      margin-top: 32px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .vocab-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vocab-mini:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .vocab-mini.active-card {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .vocab-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vocab-mini-zh {
+      font-family: var(--font-zh);
+      font-size: 22px;
+    }
+
+    .mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .mini-dot.known { background: var(--primary); }
+    .mini-dot.review { background: var(--amber); }
+
+    .vocab-mini-py {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .vocab-mini-ru {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= SECTION 3: WRITING CANVAS ================= */
+    .char-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .char-chip {
+      min-width: 64px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .char-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .char-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(59, 109, 92, 0.25);
+    }
+
+    .char-chip .zh {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+
+    .char-chip span:last-child {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .writing-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .writing-char-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .writing-big-zh {
+      font-family: var(--font-zh);
+      font-size: 46px;
+      line-height: 1;
+      color: var(--primary);
+      background: var(--primary-soft);
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .writing-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .writing-py {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .writing-ru {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .writing-strokes {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .writing-story {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 580px;
+    }
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .canvas-card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .canvas-card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--accent-border);
+      background: #FFFDF8;
+      box-shadow: inset 0 2px 10px rgba(42, 39, 36, 0.04);
+      touch-action: none;
+    }
+
+    [data-theme="dark"] .canvas-frame {
+      background: #201E1B;
+      border-color: var(--border-strong);
+    }
+
+    #drawCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-tools {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-dot:hover { transform: scale(1.12); }
+    .color-dot.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+    }
+
+    #hanziWriterBox {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] #hanziWriterBox {
+      background: #201E1B;
+    }
+
+    .hw-fallback {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .hw-status {
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* ================= SECTION 4: QUIZ ================= */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .quiz-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-progress-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-type-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      margin: 10px 0 24px;
+    }
+
+    .quiz-prompt-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-big-zh {
+      font-family: var(--font-zh);
+      font-size: 62px;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .quiz-ru-phrase {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quiz-opt {
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sentence Builder */
+    .sb-answer-zone {
+      min-height: 68px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .sb-answer-zone.is-correct {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .sb-answer-zone.is-wrong {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sb-placeholder {
+      font-size: 13.5px;
+      color: var(--text-light);
+    }
+
+    .sb-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .word-tile {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .word-tile:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .word-tile.used {
+      opacity: 0.35;
+      pointer-events: none;
+      transform: none;
+    }
+
+    .word-tile .tile-zh {
+      font-family: var(--font-zh);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .word-tile .tile-py {
+      font-size: 11.5px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sb-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-feedback-box {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-feedback-box.show {
+      display: flex;
+    }
+
+    .quiz-feedback-box.ok {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+    }
+
+    .quiz-feedback-box.err {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .quiz-score-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 4px solid var(--primary);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .quiz-score-ring strong {
+      font-size: 28px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .quiz-score-ring span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+
+    /* Sound Engine Panel */
+    .sound-panel {
+      display: none;
+      max-width: 1040px;
+      margin: 10px auto 0;
+      padding: 0 20px;
+    }
+
+    .sound-panel.open {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .sound-panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sound-status-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sound-badge-ok {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sound-badge-warn {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .icon-btn.active-toggle {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .tones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .writing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 22px;
+      }
+      .hero-card h1 {
+        font-size: 22px;
+      }
+      .roadmap-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .fc-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .fc-actions .nav-arrow-btn {
+        order: 3;
+      }
+      .fc-front-zh {
+        font-size: 62px;
+      }
+      .progress-pill span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('start')">
+        <div class="seal">汉</div>
+        <div>
+          <div class="brand-title">Китайский с нуля</div>
+          <div class="brand-sub">Спокойный старт · HSK 1</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" title="Изучено карточек">
+          <div class="progress-dot"></div>
+          <span>Выучено:</span>
+          <strong id="headerKnownCount">0 / 24</strong>
+        </div>
+        <button class="icon-btn" id="soundPanelToggle" title="Настройки озвучки" aria-label="Настройки озвучки">🔊</button>
+        <button class="icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить светлую и тёмную тему">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sound Engine Settings Panel -->
+  <div class="sound-panel" id="soundPanel">
+    <div class="sound-panel-inner">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">Источник озвучки:</strong>
+        <div class="pill-group" id="audioEnginePills">
+          <button class="pill-btn active" data-engine="auto" onclick="setAudioEngine('auto')">Авто</button>
+          <button class="pill-btn" data-engine="youdao" onclick="setAudioEngine('youdao')">Youdao (онлайн)</button>
+          <button class="pill-btn" data-engine="google" onclick="setAudioEngine('google')">Google (онлайн)</button>
+          <button class="pill-btn" data-engine="browser" onclick="setAudioEngine('browser')">Браузер (офлайн)</button>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="testSoundEngine(this)">🔊 Проверить «你好»</button>
+        <button class="btn btn-secondary btn-sm" onclick="toggleSoundPanel(false)">Скрыть</button>
+      </div>
+      <div class="sound-status-line">
+        <span id="soundDiagText">Режим «Авто»: сначала живой китайский голос онлайн (Youdao), при сбое — Google или встроенный голос устройства.</span>
+        <span id="soundLastResult"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step-by-step Navigation -->
+  <nav class="nav-wrap" aria-label="Разделы обучения">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="start" role="tab" aria-selected="true">
+        <span class="tab-num">0</span> Старт
+      </button>
+      <button class="nav-tab" data-tab="tones" role="tab" aria-selected="false">
+        <span class="tab-num">1</span> Тоны
+      </button>
+      <button class="nav-tab" data-tab="cards" role="tab" aria-selected="false">
+        <span class="tab-num">2</span> Слова
+      </button>
+      <button class="nav-tab" data-tab="write" role="tab" aria-selected="false">
+        <span class="tab-num">3</span> Прописи
+      </button>
+      <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">
+        <span class="tab-num">4</span> Квиз
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== 0. START / ROADMAP ==================== -->
+    <section id="tab-start" class="section active">
+      <div class="hero-card">
+        <div class="hero-watermark">你好</div>
+        <div class="hero-badge">Путеводитель с полного нуля</div>
+        <h1>Китайский кажется сложным, только пока не знаешь, с чего начать</h1>
+        <p>
+          Здесь не нужно заучивать тысячи символов вслепую. В китайском нет падежей, родов и спряжений —
+          достаточно спокойно пройти 4 шага по порядку: услышать тоны, выучить первые слова, попробовать написать базовые знаки и закрепить всё в квизе.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchTab('tones')">Начать с Шага 1: Тоны →</button>
+          <button class="audio-btn" onclick="speakChinese('你好', this)">🔊 Послушать «Привет» (nǐ hǎo)</button>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Как устроен язык: 3 простые основы</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">声调</span>
+            <span class="pillar-tag">Основа 1</span>
+          </div>
+          <h3>Пиньинь и 4 тона</h3>
+          <p>
+            Чтобы читать иероглифы с нуля, используют <strong>пиньинь</strong> — запись латиницей.
+            Над гласной стоит значок тона: мелодия голоса меняет значение слова.
+          </p>
+          <div class="pillar-example">
+            <strong>mā</strong> (ровно) = мама · <strong>mǎ</strong> (вниз-вверх) = лошадь
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">汉字</span>
+            <span class="pillar-tag">Основа 2</span>
+          </div>
+          <h3>Иероглифы = конструктор</h3>
+          <p>
+            Иероглифы состоят из простых кирпичиков — <strong>ключей</strong>. Зная базовые элементы
+            (человек, вода, дерево, рот), легко понимать и запоминать сложные слова.
+          </p>
+          <div class="pillar-example">
+            <span class="zh">女</span> (женщина) + <span class="zh">子</span> (ребёнок) = <strong class="zh">好</strong> (хорошо)
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">句子</span>
+            <span class="pillar-tag">Основа 3</span>
+          </div>
+          <h3>Простой порядок слов</h3>
+          <p>
+            Слова не меняют окончаний! «Я», «меня», «мне» — всегда одно слово <span class="zh">我</span> (wǒ).
+            Просто ставь слова по порядку: <em>Кто + Действие + Что</em>.
+          </p>
+          <div class="pillar-example">
+            <span class="zh">我 喝 茶</span> (wǒ hē chá) = Я пью чай
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Твой маршрут на первые 15 минут</h2>
+      <div class="roadmap-list" id="roadmapList">
+        <div class="roadmap-item" id="rm-tones">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-tones">1</div>
+            <div>
+              <div class="roadmap-title">Познакомься с 4 тонами</div>
+              <div class="roadmap-desc">Послушай разницу между тонами и попробуй угадать пару звуков на слух — это база произношения.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('tones')">Перейти к тонам →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-cards">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-cards">2</div>
+            <div>
+              <div class="roadmap-title">Выучи первые 3–5 слов по карточкам</div>
+              <div class="roadmap-desc">Нажимай «Знаю» или «Повторить» — система сама подстроит порядок повторений.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('cards')">Открыть карточки →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-write">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-write">3</div>
+            <div>
+              <div class="roadmap-title">Напиши свой первый иероглиф в прописи</div>
+              <div class="roadmap-desc">Попробуй обвести простые знаки (一, 人, 水) в сетке «Мицзыгэ» и посмотри анимацию черт.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('write')">Открыть прописи →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-quiz">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-quiz">4</div>
+            <div>
+              <div class="roadmap-title">Проверь себя в мини-квизе</div>
+              <div class="roadmap-desc">Перевод иероглифов, аудирование пиньиня и сборка первых простых фраз из блоков.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('quiz')">Запустить квиз →</button>
+        </div>
+      </div>
+
+      <div class="sound-note">
+        <div>
+          <strong>Озвучка работает на любом устройстве:</strong> по умолчанию используется живой китайский онлайн-голос (Youdao) с автоматическим резервом на Google TTS и встроенный синтезатор браузера.
+          Если захочешь сменить голос, нажми <strong>🔊</strong> в правом верхнем углу.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="testSoundEngine(this)">🔊 Проверить звук</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleSoundPanel(true)">Настроить голос</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. TONES ==================== -->
+    <section id="tab-tones" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">🎵</div>
+        <div class="guide-content">
+          <h3>Зачем начинать именно с тонов?</h3>
+          <p>
+            В русском интонация передаёт эмоции, а в китайском — <strong>значение слова</strong>.
+            Нажимай на карточки ниже, чтобы услышать, как один и тот же слог меняет смысл. Не пытайся сразу говорить идеально — просто слушай и повторяй вслух.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="pill-group" id="syllableSelector" role="group" aria-label="Выбор слога"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div class="pill-group">
+            <button class="pill-btn active" id="speedNormal" onclick="setSpeechRate(0.95)">Обычно</button>
+            <button class="pill-btn" id="speedSlow" onclick="setSpeechRate(0.65)">Медленно</button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="playAllTonesBtn" onclick="playToneSequence()">▶ Прослушать все подряд</button>
+        </div>
+      </div>
+
+      <div class="tones-grid" id="tonesGrid"></div>
+
+      <div class="ear-trainer">
+        <div class="ear-left">
+          <h3>Мини-тренажёр: угадай тон на слух</h3>
+          <p>Нажми «Послушать звук» и выбери, какой из 4 основных тонов прозвучал.</p>
+        </div>
+        <div class="ear-controls">
+          <button class="audio-btn" id="earPlayBtn" onclick="playEarTone()">🔊 Послушать звук</button>
+          <button class="ear-choice" data-tone="1" onclick="guessEarTone(1)">1-й (¯)</button>
+          <button class="ear-choice" data-tone="2" onclick="guessEarTone(2)">2-й (ˊ)</button>
+          <button class="ear-choice" data-tone="3" onclick="guessEarTone(3)">3-й (ˇ)</button>
+          <button class="ear-choice" data-tone="4" onclick="guessEarTone(4)">4-й (ˋ)</button>
+        </div>
+        <div class="ear-feedback" id="earFeedback">Нажми «Послушать звук», чтобы начать тренировку слуха.</div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FLASHCARDS ==================== -->
+    <section id="tab-cards" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">🃏</div>
+        <div class="guide-content">
+          <h3>Как учить слова без зубрёжки</h3>
+          <p>
+            Сначала послушай слово и посмотри на иероглиф, затем <strong>нажми на карточку</strong>, чтобы перевернуть её и прочитать ассоциацию и пример.
+            Нажимай <strong>«Знаю»</strong>, если слово запомнилось, или <strong>«Повторить»</strong> — тогда оно скоро вернётся в колоду.
+          </p>
+        </div>
+      </div>
+
+      <div class="fc-toolbar">
+        <div class="pill-group" id="fcCategoryPills"></div>
+
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <label class="toggle-label">
+            <input type="checkbox" id="showFrontPinyin" checked />
+            Пиньинь на лицевой стороне
+          </label>
+          <button class="btn btn-secondary btn-sm" onclick="resetSrsProgress()">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-meta-row">
+          <span id="fcCounter">Карточка 1 из 24</span>
+          <span class="status-chip status-new" id="fcStatusChip">Новое слово</span>
+        </div>
+
+        <div class="flip-scene" id="flipScene" onclick="toggleFlip()">
+          <div class="flip-card" id="flipCard">
+            <!-- Front -->
+            <div class="flip-face flip-front">
+              <span class="fc-cat-badge" id="fcCatBadge">Приветствие</span>
+              <div class="fc-front-zh" id="fcFrontZh">你好</div>
+              <div class="fc-front-py" id="fcFrontPy">nǐ hǎo</div>
+              <button class="audio-btn" id="fcFrontAudio" onclick="event.stopPropagation(); speakCurrentCard(this)">
+                🔊 Послушать слово
+              </button>
+              <div class="fc-hint">Нажми на карточку (или Пробел), чтобы увидеть перевод</div>
+            </div>
+
+            <!-- Back -->
+            <div class="flip-face flip-back">
+              <div>
+                <div class="fc-back-top">
+                  <div class="fc-back-word">
+                    <span class="fc-back-zh" id="fcBackZh">你好</span>
+                    <span class="fc-back-py" id="fcBackPy">nǐ hǎo</span>
+                  </div>
+                  <button class="audio-btn" onclick="event.stopPropagation(); speakCurrentCard(this)">🔊 Слово</button>
+                </div>
+
+                <div class="fc-back-ru" id="fcBackRu">Привет / Здравствуйте</div>
+                <div class="fc-mnemonic" id="fcMnemonic"></div>
+              </div>
+
+              <div class="fc-example">
+                <div>
+                  <div class="fc-ex-zh" id="fcExZh">你好，我是安娜。</div>
+                  <div class="fc-ex-py" id="fcExPy">Nǐ hǎo, wǒ shì Ānnà.</div>
+                  <div class="fc-ex-ru" id="fcExRu">Привет, я Анна.</div>
+                </div>
+                <button class="audio-btn" onclick="event.stopPropagation(); speakCurrentExample(this)">🔊 Пример</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button class="btn btn-secondary nav-arrow-btn" onclick="prevCard()" title="Предыдущая">←</button>
+          <button class="btn btn-accent-soft" onclick="markCard('review')">↺ Повторить</button>
+          <button class="btn btn-primary" onclick="markCard('known')">✓ Знаю</button>
+          <button class="btn btn-secondary nav-arrow-btn" onclick="nextCard()" title="Следующая">→</button>
+        </div>
+
+        <div class="fc-srs-note" id="fcSrsFeedback">
+          Нажми «Повторить», чтобы слово вернулось через пару карточек, или «Знаю», чтобы отметить выученным.
+        </div>
+      </div>
+
+      <div class="vocab-overview">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 class="section-heading" style="margin-bottom:0;">Все слова в этом наборе</h3>
+          <div style="font-size:12.5px; color:var(--text-muted); display:flex; gap:12px;">
+            <span>● <span style="color:var(--primary)">Выучено</span></span>
+            <span>● <span style="color:var(--amber)">Повторить</span></span>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WRITING CANVAS ==================== -->
+    <section id="tab-write" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">✍️</div>
+        <div class="guide-content">
+          <h3>Зачем писать иероглифы от руки?</h3>
+          <p>
+            Когда ты проводишь черты сам, включается моторная память — и иероглифы перестают сливаться в кашу.
+            Помни два главных правила: <strong>сверху вниз</strong> и <strong>слева направо</strong>. Сетка «Мицзыгэ» (<span class="zh">米字格</span>) помогает держать пропорции.
+          </p>
+        </div>
+      </div>
+
+      <div class="char-strip" id="charStrip"></div>
+
+      <div class="writing-info">
+        <div class="writing-char-meta">
+          <div class="writing-big-zh" id="wrBigZh">一</div>
+          <div>
+            <div class="writing-title-line">
+              <span class="writing-py" id="wrPy">yī</span>
+              <span class="writing-ru" id="wrRu">один</span>
+              <span class="writing-strokes" id="wrStrokes">1 черта</span>
+            </div>
+            <div class="writing-story" id="wrStory">Одна горизонтальная линия — самый простой иероглиф в мире.</div>
+          </div>
+        </div>
+        <button class="audio-btn" onclick="speakWritingChar(this)">🔊 Послушать</button>
+      </div>
+
+      <div class="writing-grid">
+        <!-- Left: Interactive Freehand Canvas -->
+        <div class="canvas-card">
+          <div class="canvas-card-header">
+            <h3>Пропись с сеткой Мицзыгэ (米字格)</h3>
+            <label class="toggle-label" style="font-size:12.5px;">
+              <input type="checkbox" id="traceToggle" checked />
+              Трафарет
+            </label>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="drawCanvas" width="320" height="320"></canvas>
+          </div>
+
+          <div class="canvas-tools">
+            <button class="btn btn-secondary btn-sm" onclick="undoStroke()">↶ Отменить</button>
+            <button class="btn btn-accent-soft btn-sm" onclick="clearCanvas()">✕ Очистить</button>
+
+            <div class="pill-group" style="padding:3px;">
+              <button class="pill-btn btn-brush" data-size="5" onclick="setBrushSize(5)">Тонко</button>
+              <button class="pill-btn btn-brush active" data-size="9" onclick="setBrushSize(9)">Средне</button>
+              <button class="pill-btn btn-brush" data-size="14" onclick="setBrushSize(14)">Кисть</button>
+            </div>
+
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="color-dot active" style="background:#2A2724;" data-color="#2A2724" onclick="setInkColor('#2A2724', this)" title="Тушь"></button>
+              <button class="color-dot" style="background:#3B6D5C;" data-color="#3B6D5C" onclick="setInkColor('#3B6D5C', this)" title="Нефрит"></button>
+              <button class="color-dot" style="background:#C75B46;" data-color="#C75B46" onclick="setInkColor('#C75B46', this)" title="Киноварь"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Hanzi Writer Stroke Order -->
+        <div class="canvas-card">
+          <div class="canvas-card-header">
+            <h3>Анимация и проверка порядка черт</h3>
+            <span style="font-size:12px; color:var(--text-light);">Hanzi Writer</span>
+          </div>
+
+          <div id="hanziWriterBox">
+            <div class="hw-fallback">Загрузка анимации порядка черт...</div>
+          </div>
+
+          <div class="canvas-tools">
+            <button class="btn btn-primary btn-sm" id="hwAnimateBtn" onclick="animateHanzi()">▶ Показать порядок черт</button>
+            <button class="btn btn-soft btn-sm" id="hwQuizBtn" onclick="startHanziQuiz()">✎ Проверить себя</button>
+          </div>
+          <div class="hw-status" id="hwStatus">Нажми «Показать порядок черт», чтобы увидеть правильное написание.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE QUIZ ==================== -->
+    <section id="tab-quiz" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">✨</div>
+        <div class="guide-content">
+          <h3>Закрепляем знания на практике</h3>
+          <p>
+            Выбери конкретный навык или <strong>Смешанный режим</strong>, где чередуются 3 формата:
+            перевод иероглифов, аудирование пиньиня с тонами и сборка простых предложений из блоков.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-top-bar">
+        <div class="pill-group" id="quizModePills">
+          <button class="pill-btn active" data-mode="mixed" onclick="startQuiz('mixed')">Смешанный</button>
+          <button class="pill-btn" data-mode="translate" onclick="startQuiz('translate')">Иероглиф → Перевод</button>
+          <button class="pill-btn" data-mode="listen" onclick="startQuiz('listen')">Слух → Пиньинь</button>
+          <button class="pill-btn" data-mode="sentence" onclick="startQuiz('sentence')">Собери фразу</button>
+        </div>
+
+        <div class="quiz-stats">
+          <span class="stat-badge">Счёт: <strong id="quizScore">0</strong></span>
+          <span class="stat-badge">🔥 Серия: <strong id="quizStreak">0</strong></span>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    Китайский с нуля · Всё работает локально в браузере, прогресс сохраняется автоматически.
+  </footer>
+
+  <!-- Hanzi Writer CDN (graceful fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
+
+  <script>
+    /* ================================================================
+       1. COMPLETE ACCURATE DATASETS
+       ================================================================ */
+
+    const TONE_SETS = {
+      ma: {
+        label: 'ma',
+        items: [
+          { tone: 1, zh: '妈', py: 'mā', meaning: 'мама', tip: 'Ровно и высоко, словно тянешь ноту «ааа».' },
+          { tone: 2, zh: '麻', py: 'má', meaning: 'конопля / онеметь', tip: 'Снизу вверх, как удивлённый вопрос «а?!».' },
+          { tone: 3, zh: '马', py: 'mǎ', meaning: 'лошадь', tip: 'Глубоко вниз и чуть наверх — самый низкий тон.' },
+          { tone: 4, zh: '骂', py: 'mà', meaning: 'ругать', tip: 'Резко сверху вниз, как уверенное «да!».' },
+          { tone: 5, zh: '吗', py: 'ma', meaning: 'вопрос. частица', tip: 'Коротко, легко и без ударения.' }
+        ]
+      },
+      ba: {
+        label: 'ba',
+        items: [
+          { tone: 1, zh: '八', py: 'bā', meaning: 'восемь', tip: 'Высокий ровный звук без колебаний.' },
+          { tone: 2, zh: '拔', py: 'bá', meaning: 'вытаскивать', tip: 'Бодрый подъём голоса вверх.' },
+          { tone: 3, zh: '把', py: 'bǎ', meaning: 'держать / предлог', tip: 'Нырок голосом вниз.' },
+          { tone: 4, zh: '爸', py: 'bà', meaning: 'папа', tip: 'Быстрый уверенный спад вниз.' },
+          { tone: 5, zh: '吧', py: 'ba', meaning: 'частица «же/давай»', tip: 'Лёгкий и безударный слог.' }
+        ]
+      },
+      shi: {
+        label: 'shi',
+        items: [
+          { tone: 1, zh: '师', py: 'shī', meaning: 'мастер / учитель', tip: 'Ровная высокая нота.' },
+          { tone: 2, zh: '十', py: 'shí', meaning: 'десять', tip: 'Вопросительный подъём вверх.' },
+          { tone: 3, zh: '史', py: 'shǐ', meaning: 'история', tip: 'Низкий провал с лёгким подъёмом.' },
+          { tone: 4, zh: '是', py: 'shì', meaning: 'быть / являться', tip: 'Короткий и чёткий спуск вниз.' },
+          { tone: 5, zh: '识', py: 'shi', meaning: 'знать (в словах)', tip: 'Произносится мягко и кратко.' }
+        ]
+      },
+      yi: {
+        label: 'yi',
+        items: [
+          { tone: 1, zh: '一', py: 'yī', meaning: 'один', tip: 'Высоко и ровно, как прямая линия.' },
+          { tone: 2, zh: '姨', py: 'yí', meaning: 'тётя', tip: 'Плавный подъём вверх.' },
+          { tone: 3, zh: '椅', py: 'yǐ', meaning: 'стул', tip: 'Опускаем голос в самую нижнюю точку.' },
+          { tone: 4, zh: '亿', py: 'yì', meaning: 'сто миллионов', tip: 'Резко и решительно вниз.' },
+          { tone: 5, zh: '意', py: 'yi', meaning: 'смысл (в слове 意思)', tip: 'Безударное мягкое завершение.' }
+        ]
+      }
+    };
+
+    const TONE_SVGS = {
+      1: '<svg class="tone-svg" viewBox="0 0 110 46"><line x1="8" y1="10" x2="102" y2="10" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><line x1="8" y1="36" x2="102" y2="36" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><path d="M16 12 L94 12" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/></svg>',
+      2: '<svg class="tone-svg" viewBox="0 0 110 46"><line x1="8" y1="10" x2="102" y2="10" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><line x1="8" y1="36" x2="102" y2="36" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><path d="M18 30 Q54 24 92 10" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/></svg>',
+      3: '<svg class="tone-svg" viewBox="0 0 110 46"><line x1="8" y1="10" x2="102" y2="10" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><line x1="8" y1="36" x2="102" y2="36" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><path d="M16 24 Q46 42 62 36 Q78 30 94 18" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/></svg>',
+      4: '<svg class="tone-svg" viewBox="0 0 110 46"><line x1="8" y1="10" x2="102" y2="10" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><line x1="8" y1="36" x2="102" y2="36" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><path d="M18 10 Q56 18 92 36" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg>',
+      5: '<svg class="tone-svg" viewBox="0 0 110 46"><line x1="8" y1="10" x2="102" y2="10" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><line x1="8" y1="36" x2="102" y2="36" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/><circle cx="55" cy="24" r="5" fill="var(--text-muted)"/></svg>'
+    };
+
+    const VOCABULARY = [
+      // Приветствие
+      { id: 'v1', cat: 'Приветствие', zh: '你好', py: 'nǐ hǎo', ru: 'Привет / Здравствуйте', mnemonic: 'Буквально «ты + хороший». Когда два 3-х тона стоят подряд, первый читается как 2-й: ní hǎo.', exZh: '你好，很高兴认识你。', exPy: 'Nǐ hǎo, hěn gāoxìng rènshi nǐ.', exRu: 'Привет, рад с тобой познакомиться.' },
+      { id: 'v2', cat: 'Приветствие', zh: '谢谢', py: 'xièxie', ru: 'Спасибо', mnemonic: 'Повторение иероглифа 谢 (благодарить). Второй слог звучит мягко, нейтральным тоном.', exZh: '谢谢你的帮助！', exPy: 'Xièxie nǐ de bāngzhù!', exRu: 'Спасибо за твою помощь!' },
+      { id: 'v3', cat: 'Приветствие', zh: '不客气', py: 'bú kèqi', ru: 'Пожалуйста / Не за что', mnemonic: '不 (не) + 客气 (церемониться). Дословно: «не нужно быть таким вежливым».', exZh: '谢谢！— 不客气。', exPy: 'Xièxie! — Bú kèqi.', exRu: 'Спасибо! — Не за что.' },
+      { id: 'v4', cat: 'Приветствие', zh: '对不起', py: 'duìbuqǐ', ru: 'Извините / Прости', mnemonic: 'Используется для настоящих извинений. Дословно: «не могу поднять на тебя глаза».', exZh: '对不起，我来晚了。', exPy: 'Duìbuqǐ, wǒ lái wǎn le.', exRu: 'Извини, я опоздал.' },
+      { id: 'v5', cat: 'Приветствие', zh: '再见', py: 'zàijiàn', ru: 'До свидания', mnemonic: '再 (снова) + 见 (видеться). Очень легко запомнить: «увидимся снова».', exZh: '明天见，再见！', exPy: 'Míngtiān jiàn, zàijiàn!', exRu: 'До завтра, пока!' },
+      { id: 'v6', cat: 'Приветствие', zh: '请', py: 'qǐng', ru: 'Пожалуйста (просьба)', mnemonic: 'Ставится в начале фразы, как английское «please». Например: 请坐 — присаживайтесь.', exZh: '请喝茶。', exPy: 'Qǐng hē chá.', exRu: 'Пожалуйста, выпейте чаю.' },
+
+      // Люди
+      { id: 'v7', cat: 'Люди', zh: '我', py: 'wǒ', ru: 'Я / меня / мне', mnemonic: 'Не меняется по падежам! Чтобы сказать «мы», просто добавь 们 → 我们 (wǒmen).', exZh: '我是学生。', exPy: 'Wǒ shì xuésheng.', exRu: 'Я студент / ученик.' },
+      { id: 'v8', cat: 'Люди', zh: '你', py: 'nǐ', ru: 'Ты / тебя / тебе', mnemonic: 'Слева стоит ключ «человек» (亻). Вежливое «Вы» — 您 (nín), где снизу добавлено «сердце» (心).', exZh: '你好吗？', exPy: 'Nǐ hǎo ma?', exRu: 'Как у тебя дела?' },
+      { id: 'v9', cat: 'Люди', zh: '他', py: 'tā', ru: 'Он', mnemonic: 'Звучит tā. Любопытный факт: «она» (她) и «оно» (它) произносятся точно так же — tā!', exZh: '他是我的朋友。', exPy: 'Tā shì wǒ de péngyou.', exRu: 'Он мой друг.' },
+      { id: 'v10', cat: 'Люди', zh: '朋友', py: 'péngyou', ru: 'Друг', mnemonic: '朋 состоит из двух «лун» (月月) рядом — как два близких человека плечом к плечу.', exZh: '我有中国朋友。', exPy: 'Wǒ yǒu Zhōngguó péngyou.', exRu: 'У меня есть друзья из Китая.' },
+      { id: 'v11', cat: 'Люди', zh: '老师', py: 'lǎoshī', ru: 'Учитель / Преподаватель', mnemonic: '老 (почтенный, старший) + 师 (наставник, мастер). К учителям обращаются уважительно.', exZh: '王老师很好。', exPy: 'Wáng lǎoshī hěn hǎo.', exRu: 'Учитель Ван очень хороший.' },
+      { id: 'v12', cat: 'Люди', zh: '学生', py: 'xuésheng', ru: 'Ученик / Студент', mnemonic: '学 (учиться) + 生 (рождаться / человек). Тот, кто впитывает знания.', exZh: '我是中学生。', exPy: 'Wǒ shì zhōngxuéshēng.', exRu: 'Я школьник.' },
+
+      // Глаголы
+      { id: 'v13', cat: 'Действия', zh: '是', py: 'shì', ru: 'Быть / являться', mnemonic: 'Связывает два существительных (как «am/is/are» в английском). Отрицание — 不是 (bú shì).', exZh: '这是我的书。', exPy: 'Zhè shì wǒ de shū.', exRu: 'Это моя книга.' },
+      { id: 'v14', cat: 'Действия', zh: '有', py: 'yǒu', ru: 'Иметь / есть', mnemonic: 'Единственный глагол, который отрицается через 没 (méi), а не 不: 没有 (нет / не имею).', exZh: '我有一本书。', exPy: 'Wǒ yǒu yì běn shū.', exRu: 'У меня есть одна книга.' },
+      { id: 'v15', cat: 'Действия', zh: '喜欢', py: 'xǐhuan', ru: 'Нравиться / любить', mnemonic: '喜 — радость, 欢 — веселье. Используется для хобби, еды, фильмов и симпатии.', exZh: '我喜欢喝茶。', exPy: 'Wǒ xǐhuan hē chá.', exRu: 'Мне нравится пить чай.' },
+      { id: 'v16', cat: 'Действия', zh: '爱', py: 'ài', ru: 'Любить', mnemonic: 'Сильное чувство любви к людям, семье или любимому делу.', exZh: '我爱我的家人。', exPy: 'Wǒ ài wǒ de jiārén.', exRu: 'Я люблю свою семью.' },
+      { id: 'v17', cat: 'Действия', zh: '学习', py: 'xuéxí', ru: 'Учить / изучать', mnemonic: '学 (учиться) + 习 (повторять, практиковаться). Учёба в Китае невозможна без практики!', exZh: '我学习汉语。', exPy: 'Wǒ xuéxí Hànyǔ.', exRu: 'Я учу китайский язык.' },
+      { id: 'v18', cat: 'Действия', zh: '喝', py: 'hē', ru: 'Пить', mnemonic: 'Слева видишь квадратик 口 — это ключ «рот». Он есть почти во всех словах про еду и питьё.', exZh: '我想喝水。', exPy: 'Wǒ xiǎng hē shuǐ.', exRu: 'Я хочу попить воды.' },
+
+      // База и мир
+      { id: 'v19', cat: 'Мир вокруг', zh: '中国', py: 'Zhōngguó', ru: 'Китай', mnemonic: '中 (центр, середина) + 国 (страна). Буквально «Срединное государство» — Поднебесная.', exZh: '我想去中国。', exPy: 'Wǒ xiǎng qù Zhōngguó.', exRu: 'Я хочу поехать в Китай.' },
+      { id: 'v20', cat: 'Мир вокруг', zh: '汉语', py: 'Hànyǔ', ru: 'Китайский язык', mnemonic: '汉 (народ хань) + 语 (язык). Самое частое название китайского языка в учебниках.', exZh: '汉语很有意思。', exPy: 'Hànyǔ hěn yǒuyìsi.', exRu: 'Китайский язык очень интересный.' },
+      { id: 'v21', cat: 'Мир вокруг', zh: '水', py: 'shuǐ', ru: 'Вода', mnemonic: 'Похож на поток реки с брызгами по бокам. Как ключ в других иероглифах выглядит как три капли 氵.', exZh: '请给我一杯水。', exPy: 'Qǐng gěi wǒ yì bēi shuǐ.', exRu: 'Пожалуйста, дайте мне стакан воды.' },
+      { id: 'v22', cat: 'Мир вокруг', zh: '茶', py: 'chá', ru: 'Чай', mnemonic: 'Сверху ключ «трава» (艹), в центре «человек» (人), внизу «дерево» (木) — человек среди трав и деревьев.', exZh: '中国茶很好喝。', exPy: 'Zhōngguó chá hěn hǎohē.', exRu: 'Китайский чай очень вкусный.' },
+      { id: 'v23', cat: 'Мир вокруг', zh: '书', py: 'shū', ru: 'Книга', mnemonic: 'Раньше в Китае писали на свитках, а упрощённый знак 书 напоминает стопку страниц с закладкой.', exZh: '我喜欢看书。', exPy: 'Wǒ xǐhuan kànshū.', exRu: 'Я люблю читать книги.' },
+      { id: 'v24', cat: 'Мир вокруг', zh: '好', py: 'hǎo', ru: 'Хороший / хорошо', mnemonic: 'Классика: 女 (женщина) + 子 (ребёнок). В древности семья с детьми символизировала счастье и благополучие.', exZh: '今天天气很好。', exPy: 'Jīntiān tiānqì hěn hǎo.', exRu: 'Сегодня очень хорошая погода.' }
+    ];
+
+    const WRITING_CHARS = [
+      { zh: '一', py: 'yī', ru: 'один', strokes: 1, story: 'Одна горизонтальная черта слева направо — проще не бывает.' },
+      { zh: '二', py: 'èr', ru: 'два', strokes: 2, story: 'Две горизонтальные черты: верхняя чуть короче, нижняя длиннее.' },
+      { zh: '三', py: 'sān', ru: 'три', strokes: 3, story: 'Три черты: символизируют Небо, Человека и Землю. Средняя — самая короткая.' },
+      { zh: '人', py: 'rén', ru: 'человек', strokes: 2, story: 'Силуэт идущего человека на двух ногах. Сначала левая откидная, потом правая.' },
+      { zh: '大', py: 'dà', ru: 'большой', strokes: 3, story: 'Человек (人), широко раскинувший руки в стороны: «вот такой большой!».' },
+      { zh: '口', py: 'kǒu', ru: 'рот', strokes: 3, story: 'Открытый рот. Пишется в 3 черты: левая стенка, верх+право одним движением, затем дно.' },
+      { zh: '水', py: 'shuǐ', ru: 'вода', strokes: 4, story: 'Поток воды с брызгами. Сначала центральный стержень с крючком, затем левая и правая стороны.' },
+      { zh: '火', py: 'huǒ', ru: 'огонь', strokes: 4, story: 'Языки пламени и искры, вылетающие из костра.' },
+      { zh: '山', py: 'shān', ru: 'гора', strokes: 3, story: 'Три горных пика — центральный самый высокий. Сначала рисуем средний пик!' },
+      { zh: '日', py: 'rì', ru: 'солнце / день', strokes: 4, story: 'Раньше это был круг с точкой в центре, со временем форма стала прямоугольной.' },
+      { zh: '月', py: 'yuè', ru: 'луна / месяц', strokes: 4, story: 'Изогнутый полумесяц с двумя штрихами внутри.' },
+      { zh: '木', py: 'mù', ru: 'дерево', strokes: 4, story: 'Ствол, горизонтальные ветви и расходящиеся в стороны корни.' },
+      { zh: '女', py: 'nǚ', ru: 'женщина', strokes: 3, story: 'Изначально изображал сидящую женщину со сложенными руками.' },
+      { zh: '好', py: 'hǎo', ru: 'хорошо', strokes: 6, story: 'Составной иероглиф: слева «женщина» (女), справа «ребёнок» (子).' }
+    ];
+
+    const LISTEN_QUIZ_BANK = [
+      { zh: '妈', py: 'mā', meaning: 'мама', options: ['mā', 'má', 'mǎ', 'mà'] },
+      { zh: '马', py: 'mǎ', meaning: 'лошадь', options: ['mā', 'má', 'mǎ', 'mà'] },
+      { zh: '爸', py: 'bà', meaning: 'папа', options: ['bā', 'bá', 'bǎ', 'bà'] },
+      { zh: '十', py: 'shí', meaning: 'десять', options: ['shī', 'shí', 'shǐ', 'shì'] },
+      { zh: '是', py: 'shì', meaning: 'быть / являться', options: ['shī', 'shí', 'shǐ', 'shì'] },
+      { zh: '水', py: 'shuǐ', meaning: 'вода', options: ['shuī', 'shuí', 'shuǐ', 'shuì'] },
+      { zh: '茶', py: 'chá', meaning: 'чай', options: ['chā', 'chá', 'chǎ', 'chà'] },
+      { zh: '书', py: 'shū', meaning: 'книга', options: ['shū', 'shú', 'shǔ', 'shù'] },
+      { zh: '好', py: 'hǎo', meaning: 'хорошо', options: ['hāo', 'háo', 'hǎo', 'hào'] },
+      { zh: '我', py: 'wǒ', meaning: 'я', options: ['wō', 'wó', 'wǒ', 'wò'] },
+      { zh: '爱', py: 'ài', meaning: 'любить', options: ['āi', 'ái', 'ǎi', 'ài'] },
+      { zh: '中国', py: 'Zhōngguó', meaning: 'Китай', options: ['Zhōngguó', 'Zhóngguó', 'Zhǒngguò', 'Zhòngguō'] },
+      { zh: '汉语', py: 'Hànyǔ', meaning: 'китайский язык', options: ['Hānyǔ', 'Hányú', 'Hànyǔ', 'Hǎnyù'] },
+      { zh: '老师', py: 'lǎoshī', meaning: 'учитель', options: ['lāoshī', 'láoshí', 'lǎoshī', 'làoshì'] }
+    ];
+
+    const SENTENCE_QUIZ_BANK = [
+      {
+        ru: 'Я ученик / студент.',
+        blocks: [
+          { zh: '我', py: 'wǒ' },
+          { zh: '是', py: 'shì' },
+          { zh: '学生', py: 'xuésheng' }
+        ],
+        note: 'Порядок слов: Кто (我) + являюсь (是) + кем (学生).'
+      },
+      {
+        ru: 'Я учу китайский язык.',
+        blocks: [
+          { zh: '我', py: 'wǒ' },
+          { zh: '学习', py: 'xuéxí' },
+          { zh: '汉语', py: 'Hànyǔ' }
+        ],
+        note: 'Прямой порядок: Я (我) + учу (学习) + китайский (汉语).'
+      },
+      {
+        ru: 'Я люблю пить чай.',
+        blocks: [
+          { zh: '我', py: 'wǒ' },
+          { zh: '喜欢', py: 'xǐhuan' },
+          { zh: '喝', py: 'hē' },
+          { zh: '茶', py: 'chá' }
+        ],
+        note: 'Два глагола подряд работают просто: 喜欢 (любить) + 喝 (пить) + 茶 (чай).'
+      },
+      {
+        ru: 'Он мой друг.',
+        blocks: [
+          { zh: '他', py: 'tā' },
+          { zh: '是', py: 'shì' },
+          { zh: '我的', py: 'wǒ de' },
+          { zh: '朋友', py: 'péngyou' }
+        ],
+        note: 'Частица 的 (de) показывает принадлежность: 我 (я) → 我的 (мой).'
+      },
+      {
+        ru: 'У меня есть книга.',
+        blocks: [
+          { zh: '我', py: 'wǒ' },
+          { zh: '有', py: 'yǒu' },
+          { zh: '书', py: 'shū' }
+        ],
+        note: 'Глагол 有 (иметь) переводится как «у меня есть»: 我有书.'
+      },
+      {
+        ru: 'Пожалуйста, выпей воды.',
+        blocks: [
+          { zh: '请', py: 'qǐng' },
+          { zh: '喝', py: 'hē' },
+          { zh: '水', py: 'shuǐ' }
+        ],
+        note: 'Слово 请 (пожалуйста) всегда ставится в самом начале вежливой просьбы.'
+      },
+      {
+        ru: 'Учитель очень хороший.',
+        blocks: [
+          { zh: '老师', py: 'lǎoshī' },
+          { zh: '很', py: 'hěn' },
+          { zh: '好', py: 'hǎo' }
+        ],
+        note: 'Перед прилагательным (好) в китайском обычно ставят 很 (очень) вместо глагола «есть».'
+      },
+      {
+        ru: 'Как у тебя дела?',
+        blocks: [
+          { zh: '你', py: 'nǐ' },
+          { zh: '好', py: 'hǎo' },
+          { zh: '吗', py: 'ma' }
+        ],
+        note: 'Частица 吗 (ma) в самом конце превращает любое утверждение в вопрос.'
+      },
+      {
+        ru: 'Я люблю Китай.',
+        blocks: [
+          { zh: '我', py: 'wǒ' },
+          { zh: '爱', py: 'ài' },
+          { zh: '中国', py: 'Zhōngguó' }
+        ],
+        note: 'Простое предложение: Кто (我) + любит (爱) + что (中国).'
+      },
+      {
+        ru: 'Это моя книга.',
+        blocks: [
+          { zh: '这', py: 'zhè' },
+          { zh: '是', py: 'shì' },
+          { zh: '我的', py: 'wǒ de' },
+          { zh: '书', py: 'shū' }
+        ],
+        note: '这 (это) + 是 (есть) + 我的 (моя) + 书 (книга).'
+      }
+    ];
+
+    /* ================================================================
+       2. STATE & PERSISTENCE
+       ================================================================ */
+    const STORAGE_KEY = 'zh_beginner_hub_v2';
+
+    const state = {
+      theme: 'light',
+      audioEngine: 'auto',
+      speechRate: 0.92,
+      activeTab: 'start',
+      roadmap: { tones: false, cards: false, write: false, quiz: false },
+      srs: {}, // { v1: 'known' | 'review' }
+      activeSyllable: 'ma',
+      earTargetTone: null,
+      fcCategory: 'Все',
+      fcQueue: [],
+      fcIndex: 0,
+      fcFlipped: false,
+      activeWriteChar: '一',
+      brushSize: 9,
+      inkColor: '#2A2724',
+      strokes: [],
+      quizMode: 'mixed',
+      quizQuestions: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizStreak: 0,
+      quizAnswered: false,
+      sbSelectedIndices: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.theme) state.theme = parsed.theme;
+        if (parsed.audioEngine) state.audioEngine = parsed.audioEngine;
+        if (parsed.srs && typeof parsed.srs === 'object') state.srs = parsed.srs;
+        if (parsed.roadmap && typeof parsed.roadmap === 'object') {
+          state.roadmap = { ...state.roadmap, ...parsed.roadmap };
+        }
+      } catch (e) {
+        // Ignore corrupted storage
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          audioEngine: state.audioEngine,
+          srs: state.srs,
+          roadmap: state.roadmap
+        }));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function markRoadmap(key) {
+      if (!state.roadmap[key]) {
+        state.roadmap[key] = true;
+        saveState();
+        renderRoadmap();
+      }
+    }
+
+    /* ================================================================
+       3. ROBUST MULTI-ENGINE CHINESE AUDIO SYSTEM
+       (Youdao Mandarin -> Google TTS -> Fixed Web Speech API)
+       ================================================================ */
+    let cachedZhVoice = null;
+    let activeAudioTrigger = null;
+    let speechWatchdog = null;
+    let audioPlaybackToken = 0;
+
+    // Single persistent Audio element for reliable mobile & desktop playback
+    const sharedAudio = new Audio();
+    sharedAudio.preload = 'auto';
+
+    function getChineseVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.filter(v => {
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
+        return lang.startsWith('zh') || /chinese|mandarin|普通话|中文|xiaoxiao|ting-ting/i.test(v.name || '');
+      });
+    }
+
+    function pickChineseVoice() {
+      const zhVoices = getChineseVoices();
+      if (!zhVoices.length) {
+        cachedZhVoice = null;
+        return null;
+      }
+      cachedZhVoice =
+        zhVoices.find(v => /zh[-_]cn/i.test(v.lang) && /natural|online|xiaoxiao|yunxi|ting/i.test(v.name)) ||
+        zhVoices.find(v => /zh[-_]cn/i.test(v.lang) && !/google/i.test(v.name)) ||
+        zhVoices.find(v => /zh[-_]cn/i.test(v.lang)) ||
+        zhVoices[0];
+      return cachedZhVoice;
+    }
+
+    function updateSoundDiagnostics(statusHtml = null) {
+      const diagEl = document.getElementById('soundDiagText');
+      const resEl = document.getElementById('soundLastResult');
+      if (diagEl) {
+        const zhCount = getChineseVoices().length;
+        const localNote = zhCount > 0
+          ? `В системе найдено китайских голосов: ${zhCount} (${cachedZhVoice ? cachedZhVoice.name : 'zh-CN'}).`
+          : 'Китайский голос не установлен в системе — онлайн-озвучка работает без него.';
+        diagEl.textContent = localNote;
+      }
+      if (resEl && statusHtml !== null) {
+        resEl.innerHTML = statusHtml;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        pickChineseVoice();
+        updateSoundDiagnostics();
+      };
+      pickChineseVoice();
+    }
+
+    function clearTriggerState() {
+      if (activeAudioTrigger) {
+        activeAudioTrigger.classList.remove('speaking');
+        activeAudioTrigger = null;
+      }
+    }
+
+    function stopAllAudio() {
+      audioPlaybackToken++;
+      if (speechWatchdog) {
+        clearTimeout(speechWatchdog);
+        speechWatchdog = null;
+      }
+      // Detach handlers BEFORE pausing so resetting src doesn't fire false errors
+      sharedAudio.onplaying = null;
+      sharedAudio.onended = null;
+      sharedAudio.onerror = null;
+      try {
+        sharedAudio.pause();
+      } catch (e) {}
+
+      if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      clearTriggerState();
+    }
+
+    function cleanChineseForTts(text) {
+      return String(text || '')
+        .replace(/[—–]+/g, '，')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildYoudaoUrl(text) {
+      return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanChineseForTts(text))}&le=zh`;
+    }
+
+    function buildGoogleTtsUrl(text) {
+      return `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encodeURIComponent(cleanChineseForTts(text))}`;
+    }
+
+    function playCloudAudio(url, label, rate, token, onSuccessEnd, onFail) {
+      if (token !== audioPlaybackToken) return;
+      let finished = false;
+      let started = false;
+
+      const failOnce = () => {
+        if (finished || token !== audioPlaybackToken) return;
+        finished = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        sharedAudio.onplaying = null;
+        sharedAudio.onended = null;
+        sharedAudio.onerror = null;
+        try { sharedAudio.pause(); } catch (e) {}
+        onFail();
+      };
+
+      const doneOnce = () => {
+        if (finished || token !== audioPlaybackToken) return;
+        finished = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        clearTriggerState();
+        onSuccessEnd();
+      };
+
+      sharedAudio.onplaying = () => {
+        if (token !== audioPlaybackToken) return;
+        started = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        updateSoundDiagnostics(`<span class="sound-badge-ok">✓ Играет через ${label}</span>`);
+      };
+      sharedAudio.onended = doneOnce;
+      sharedAudio.onerror = failOnce;
+
+      // Timeout fallback if network endpoint hangs
+      speechWatchdog = setTimeout(() => {
+        if (!started && !finished && token === audioPlaybackToken) {
+          failOnce();
+        }
+      }, 3200);
+
+      try {
+        sharedAudio.src = url;
+        // Clamp playbackRate safely for all browsers
+        sharedAudio.playbackRate = Math.max(0.5, Math.min(1.5, rate));
+        const playPromise = sharedAudio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => failOnce());
+        }
+      } catch (e) {
+        failOnce();
+      }
+    }
+
+    function playBrowserSpeech(text, rate, token, onFail) {
+      if (token !== audioPlaybackToken) return;
+      if (!('speechSynthesis' in window)) {
+        clearTriggerState();
+        if (onFail) onFail();
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      const cleaned = cleanChineseForTts(text);
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      utter.lang = 'zh-CN';
+      utter.rate = Math.max(0.5, Math.min(1.3, rate));
+      utter.pitch = 1.0;
+
+      const voice = cachedZhVoice || pickChineseVoice();
+      if (voice) {
+        utter.voice = voice;
+      }
+
+      // Keep strong global reference to prevent Chrome GC bug
+      window.__activeUtterance = utter;
+
+      let started = false;
+      let finished = false;
+
+      utter.onstart = () => {
+        if (token !== audioPlaybackToken) return;
+        started = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        const vName = voice ? voice.name : 'системный голос';
+        updateSoundDiagnostics(`<span class="sound-badge-ok">✓ Играет (${vName})</span>`);
+      };
+
+      utter.onend = () => {
+        if (finished || token !== audioPlaybackToken) return;
+        finished = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        clearTriggerState();
+      };
+
+      utter.onerror = () => {
+        if (finished || token !== audioPlaybackToken) return;
+        finished = true;
+        if (speechWatchdog) {
+          clearTimeout(speechWatchdog);
+          speechWatchdog = null;
+        }
+        clearTriggerState();
+        if (onFail) onFail();
+      };
+
+      speechWatchdog = setTimeout(() => {
+        if (!started && !finished && token === audioPlaybackToken) {
+          finished = true;
+          clearTriggerState();
+          if (onFail) onFail();
+        }
+      }, 1500);
+
+      try {
+        // Fix Chrome/Android paused speechSynthesis lock
+        if (synth.paused) synth.resume();
+        synth.speak(utter);
+      } catch (e) {
+        clearTriggerState();
+        if (onFail) onFail();
+      }
+    }
+
+    function speakChinese(text, triggerEl = null, customRate = null) {
+      if (!text) return;
+      stopAllAudio();
+      const token = audioPlaybackToken;
+      const rate = customRate !== null ? customRate : state.speechRate;
+
+      if (triggerEl) {
+        activeAudioTrigger = triggerEl;
+        triggerEl.classList.add('speaking');
+      }
+
+      const engine = state.audioEngine || 'auto';
+      const isOnline = navigator.onLine !== false;
+      const onAllFailed = () => {
+        clearTriggerState();
+        updateSoundDiagnostics('<span class="sound-badge-warn">Нет звука? Нажми 🔊 вверху и выбери другой источник.</span>');
+      };
+
+      if (engine === 'browser' || (!isOnline && engine === 'auto')) {
+        playBrowserSpeech(text, rate, token, onAllFailed);
+        return;
+      }
+
+      if (engine === 'youdao') {
+        playCloudAudio(buildYoudaoUrl(text), 'Youdao', rate, token, () => {}, () => {
+          playBrowserSpeech(text, rate, token, onAllFailed);
+        });
+        return;
+      }
+
+      if (engine === 'google') {
+        playCloudAudio(buildGoogleTtsUrl(text), 'Google TTS', rate, token, () => {}, () => {
+          playBrowserSpeech(text, rate, token, onAllFailed);
+        });
+        return;
+      }
+
+      // AUTO mode: Youdao Mandarin (fast, native, no voice pack needed) -> Google TTS -> Browser Speech
+      playCloudAudio(buildYoudaoUrl(text), 'Youdao', rate, token, () => {}, () => {
+        playCloudAudio(buildGoogleTtsUrl(text), 'Google TTS', rate, token, () => {}, () => {
+          playBrowserSpeech(text, rate, token, onAllFailed);
+        });
+      });
+    }
+
+    function setSpeechRate(rate) {
+      state.speechRate = rate;
+      document.getElementById('speedNormal').classList.toggle('active', rate > 0.75);
+      document.getElementById('speedSlow').classList.toggle('active', rate <= 0.75);
+    }
+
+    function setAudioEngine(engine) {
+      state.audioEngine = engine;
+      saveState();
+      document.querySelectorAll('#audioEnginePills .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.engine === engine);
+      });
+      updateSoundDiagnostics('');
+    }
+
+    function toggleSoundPanel(forceState = null) {
+      const panel = document.getElementById('soundPanel');
+      const btn = document.getElementById('soundPanelToggle');
+      const nextOpen = forceState !== null ? forceState : !panel.classList.contains('open');
+      panel.classList.toggle('open', nextOpen);
+      btn.classList.toggle('active-toggle', nextOpen);
+      if (nextOpen) {
+        pickChineseVoice();
+        updateSoundDiagnostics();
+      }
+    }
+
+    function testSoundEngine(btn) {
+      updateSoundDiagnostics('Запуск озвучки...');
+      speakChinese('你好', btn);
+    }
+
+    document.getElementById('soundPanelToggle').addEventListener('click', () => toggleSoundPanel());
+
+    /* ================================================================
+       4. NAVIGATION & THEME
+       ================================================================ */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      if (state.activeTab === 'write') {
+        redrawCanvas();
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+      });
+
+      if (tabId === 'write') {
+        requestAnimationFrame(() => {
+          setupCanvasDPI();
+          redrawCanvas();
+          initHanziWriter(state.activeWriteChar);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function updateHeaderStats() {
+      const knownCount = Object.values(state.srs).filter(v => v === 'known').length;
+      document.getElementById('headerKnownCount').textContent = `${knownCount} / ${VOCABULARY.length}`;
+      if (knownCount >= 3) {
+        markRoadmap('cards');
+      }
+    }
+
+    function renderRoadmap() {
+      ['tones', 'cards', 'write', 'quiz'].forEach((key, idx) => {
+        const item = document.getElementById('rm-' + key);
+        const circle = document.getElementById('rm-circle-' + key);
+        const done = Boolean(state.roadmap[key]);
+        item.classList.toggle('done', done);
+        circle.textContent = done ? '✓' : String(idx + 1);
+      });
+    }
+
+    /* ================================================================
+       5. TONES MODULE
+       ================================================================ */
+    function renderSyllablePills() {
+      const wrap = document.getElementById('syllableSelector');
+      wrap.innerHTML = '';
+      Object.keys(TONE_SETS).forEach(key => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn' + (state.activeSyllable === key ? ' active' : '');
+        btn.textContent = `Слог «${TONE_SETS[key].label}»`;
+        btn.onclick = () => {
+          state.activeSyllable = key;
+          state.earTargetTone = null;
+          document.getElementById('earFeedback').textContent = 'Нажми «Послушать звук», чтобы начать тренировку.';
+          resetEarButtons();
+          renderSyllablePills();
+          renderToneCards();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderToneCards() {
+      const grid = document.getElementById('tonesGrid');
+      const set = TONE_SETS[state.activeSyllable].items;
+      grid.innerHTML = '';
+
+      set.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'tone-card';
+        card.id = 'tone-card-' + idx;
+        const badgeText = item.tone === 5 ? 'Нейтральный' : `${item.tone}-й тон`;
+
+        card.innerHTML = `
+          <span class="tone-badge">${badgeText}</span>
+          ${TONE_SVGS[item.tone]}
+          <div class="tone-zh">${item.zh}</div>
+          <div class="tone-py">${item.py}</div>
+          <div class="tone-meaning">${item.meaning}</div>
+          <div class="tone-tip">${item.tip}</div>
+        `;
+
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('playing'));
+          card.classList.add('playing');
+          speakChinese(item.zh);
+          markRoadmap('tones');
+          setTimeout(() => card.classList.remove('playing'), 900);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    let toneSeqTimer = null;
+    function playToneSequence() {
+      if (toneSeqTimer) {
+        clearTimeout(toneSeqTimer);
+        toneSeqTimer = null;
+      }
+      const set = TONE_SETS[state.activeSyllable].items;
+      markRoadmap('tones');
+      let i = 0;
+
+      function step() {
+        document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('playing'));
+        if (i >= set.length) return;
+        const card = document.getElementById('tone-card-' + i);
+        if (card) card.classList.add('playing');
+        speakChinese(set[i].zh);
+        i++;
+        toneSeqTimer = setTimeout(step, state.speechRate <= 0.75 ? 1650 : 1250);
+      }
+      step();
+    }
+
+    function resetEarButtons() {
+      document.querySelectorAll('.ear-choice').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+      });
+    }
+
+    function playEarTone() {
+      const set = TONE_SETS[state.activeSyllable].items.slice(0, 4);
+      if (state.earTargetTone === null) {
+        state.earTargetTone = set[Math.floor(Math.random() * set.length)];
+        resetEarButtons();
+        document.getElementById('earFeedback').textContent = 'Слушай внимательно и выбери тон...';
+      }
+      speakChinese(state.earTargetTone.zh, document.getElementById('earPlayBtn'));
+      markRoadmap('tones');
+    }
+
+    function guessEarTone(toneNum) {
+      if (!state.earTargetTone) {
+        playEarTone();
+        return;
+      }
+      resetEarButtons();
+      const target = state.earTargetTone;
+      const clickedBtn = document.querySelector(`.ear-choice[data-tone="${toneNum}"]`);
+      const correctBtn = document.querySelector(`.ear-choice[data-tone="${target.tone}"]`);
+      const fb = document.getElementById('earFeedback');
+
+      if (toneNum === target.tone) {
+        clickedBtn.classList.add('correct');
+        fb.innerHTML = `<span style="color:var(--primary)">Верно!</span> Это был ${target.tone}-й тон: <strong>${target.py}</strong> (<span class="zh">${target.zh}</span> — ${target.meaning}). Нажми «Послушать звук» для следующего.`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+        fb.innerHTML = `<span style="color:var(--accent)">Почти!</span> Прозвучал ${target.tone}-й тон: <strong>${target.py}</strong> (<span class="zh">${target.zh}</span> — ${target.meaning}). Попробуй ещё раз!`;
+      }
+      state.earTargetTone = null;
+    }
+
+    /* ================================================================
+       6. FLASHCARDS & SPACED REPETITION
+       ================================================================ */
+    function getFilteredVocab() {
+      if (state.fcCategory === 'Все') return [...VOCABULARY];
+      if (state.fcCategory === 'На повторение') {
+        return VOCABULARY.filter(w => state.srs[w.id] === 'review');
+      }
+      return VOCABULARY.filter(w => w.cat === state.fcCategory);
+    }
+
+    function rebuildDeck(preserveCurrentId = null) {
+      const list = getFilteredVocab();
+      // Prioritize review cards slightly at the start when viewing "Все"
+      const reviews = list.filter(w => state.srs[w.id] === 'review');
+      const others = list.filter(w => state.srs[w.id] !== 'review');
+      state.fcQueue = state.fcCategory === 'Все' ? [...reviews, ...others] : [...list];
+
+      if (preserveCurrentId) {
+        const foundIdx = state.fcQueue.findIndex(w => w.id === preserveCurrentId);
+        state.fcIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        state.fcIndex = 0;
+      }
+      state.fcFlipped = false;
+      renderFlashcard();
+      renderVocabOverview();
+    }
+
+    function renderFcCategories() {
+      const cats = ['Все', 'Приветствие', 'Люди', 'Действия', 'Мир вокруг', 'На повторение'];
+      const wrap = document.getElementById('fcCategoryPills');
+      wrap.innerHTML = '';
+
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn' + (state.fcCategory === cat ? ' active' : '');
+        if (cat === 'На повторение') {
+          const revCount = Object.values(state.srs).filter(v => v === 'review').length;
+          btn.textContent = `Повторить (${revCount})`;
+        } else {
+          btn.textContent = cat;
+        }
+        btn.onclick = () => {
+          state.fcCategory = cat;
+          renderFcCategories();
+          rebuildDeck();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById('flipCard');
+      cardEl.classList.toggle('flipped', state.fcFlipped);
+
+      if (!state.fcQueue.length) {
+        document.getElementById('fcCounter').textContent = 'Карточек нет';
+        document.getElementById('fcStatusChip').textContent = 'Отлично!';
+        document.getElementById('fcStatusChip').className = 'status-chip status-known';
+        document.getElementById('fcCatBadge').textContent = 'Пусто';
+        document.getElementById('fcFrontZh').textContent = '太棒了';
+        document.getElementById('fcFrontPy').textContent = 'tài bàng le';
+        document.getElementById('fcBackZh').textContent = '太棒了';
+        document.getElementById('fcBackPy').textContent = 'tài bàng le';
+        document.getElementById('fcBackRu').textContent = 'Все слова повторены!';
+        document.getElementById('fcMnemonic').textContent = 'В списке «На повторение» пока пусто. Выбери категорию «Все», чтобы учить новые слова.';
+        document.getElementById('fcExZh').textContent = '你真棒！';
+        document.getElementById('fcExPy').textContent = 'Nǐ zhēn bàng!';
+        document.getElementById('fcExRu').textContent = 'Ты молодец!';
+        return;
+      }
+
+      if (state.fcIndex >= state.fcQueue.length) state.fcIndex = 0;
+      const item = state.fcQueue[state.fcIndex];
+      const showPy = document.getElementById('showFrontPinyin').checked;
+
+      document.getElementById('fcCounter').textContent = `Карточка ${state.fcIndex + 1} из ${state.fcQueue.length}`;
+      document.getElementById('fcCatBadge').textContent = item.cat;
+      document.getElementById('fcFrontZh').textContent = item.zh;
+      document.getElementById('fcFrontPy').textContent = showPy ? item.py : '•••';
+
+      document.getElementById('fcBackZh').textContent = item.zh;
+      document.getElementById('fcBackPy').textContent = item.py;
+      document.getElementById('fcBackRu').textContent = item.ru;
+      document.getElementById('fcMnemonic').innerHTML = `<strong>Как запомнить:</strong> ${item.mnemonic}`;
+      document.getElementById('fcExZh').textContent = item.exZh;
+      document.getElementById('fcExPy').textContent = item.exPy;
+      document.getElementById('fcExRu').textContent = item.exRu;
+
+      const status = state.srs[item.id] || 'new';
+      const chip = document.getElementById('fcStatusChip');
+      if (status === 'known') {
+        chip.textContent = '✓ Выучено';
+        chip.className = 'status-chip status-known';
+      } else if (status === 'review') {
+        chip.textContent = '↺ На повторение';
+        chip.className = 'status-chip status-review';
+      } else {
+        chip.textContent = 'Новое слово';
+        chip.className = 'status-chip status-new';
+      }
+
+      renderVocabOverview();
+    }
+
+    function toggleFlip() {
+      state.fcFlipped = !state.fcFlipped;
+      document.getElementById('flipCard').classList.toggle('flipped', state.fcFlipped);
+    }
+
+    function speakCurrentCard(btn) {
+      if (!state.fcQueue.length) return;
+      speakChinese(state.fcQueue[state.fcIndex].zh, btn);
+    }
+
+    function speakCurrentExample(btn) {
+      if (!state.fcQueue.length) return;
+      speakChinese(state.fcQueue[state.fcIndex].exZh, btn);
+    }
+
+    function nextCard() {
+      if (!state.fcQueue.length) return;
+      state.fcFlipped = false;
+      state.fcIndex = (state.fcIndex + 1) % state.fcQueue.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (!state.fcQueue.length) return;
+      state.fcFlipped = false;
+      state.fcIndex = (state.fcIndex - 1 + state.fcQueue.length) % state.fcQueue.length;
+      renderFlashcard();
+    }
+
+    function markCard(status) {
+      if (!state.fcQueue.length) return;
+      const current = state.fcQueue[state.fcIndex];
+      state.srs[current.id] = status;
+      saveState();
+      updateHeaderStats();
+      renderFcCategories();
+
+      const fb = document.getElementById('fcSrsFeedback');
+
+      if (status === 'review') {
+        // Basic Spaced Repetition: schedule card to reappear 3 cards later in the queue
+        const reinsertPos = Math.min(state.fcIndex + 3, state.fcQueue.length);
+        // Avoid duplicating adjacent identical items
+        const alreadySoon = state.fcQueue.slice(state.fcIndex + 1, reinsertPos + 1).some(w => w.id === current.id);
+        if (!alreadySoon && state.fcQueue.length > 2) {
+          state.fcQueue.splice(reinsertPos, 0, current);
+        }
+        fb.textContent = `«${current.zh}» добавлено на повторение — оно снова появится через пару карточек.`;
+        nextCard();
+      } else {
+        fb.textContent = `Отлично! «${current.zh}» (${current.ru}) отмечено как выученное.`;
+        if (state.fcCategory === 'На повторение') {
+          state.fcQueue = state.fcQueue.filter(w => w.id !== current.id);
+          state.fcFlipped = false;
+          if (state.fcIndex >= state.fcQueue.length) state.fcIndex = 0;
+          renderFlashcard();
+        } else {
+          nextCard();
+        }
+      }
+    }
+
+    function resetSrsProgress() {
+      state.srs = {};
+      saveState();
+      updateHeaderStats();
+      renderFcCategories();
+      rebuildDeck();
+      document.getElementById('fcSrsFeedback').textContent = 'Прогресс карточек сброшен. Можно начать заново!';
+    }
+
+    function renderVocabOverview() {
+      const grid = document.getElementById('vocabGrid');
+      const list = getFilteredVocab();
+      const activeId = state.fcQueue[state.fcIndex]?.id;
+      grid.innerHTML = '';
+
+      list.forEach(item => {
+        const status = state.srs[item.id] || 'new';
+        const div = document.createElement('div');
+        div.className = 'vocab-mini' + (item.id === activeId ? ' active-card' : '');
+        div.innerHTML = `
+          <div class="vocab-mini-top">
+            <span class="vocab-mini-zh">${item.zh}</span>
+            <span class="mini-dot ${status}"></span>
+          </div>
+          <div class="vocab-mini-py">${item.py}</div>
+          <div class="vocab-mini-ru">${item.ru}</div>
+        `;
+        div.onclick = () => {
+          const idx = state.fcQueue.findIndex(w => w.id === item.id);
+          if (idx >= 0) {
+            state.fcIndex = idx;
+            state.fcFlipped = false;
+            renderFlashcard();
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+          }
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById('showFrontPinyin').addEventListener('change', renderFlashcard);
+
+    // Keyboard shortcuts for flashcards
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'cards') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleFlip();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    /* ================================================================
+       7. CHARACTER WRITING CANVAS (MI ZI GE + HANZI WRITER)
+       ================================================================ */
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let currentStroke = null;
+    let hanziWriterInstance = null;
+
+    function setupCanvasDPI() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawMiZiGeGrid(w, h) {
+      const isDark = state.theme === 'dark';
+      ctx.fillStyle = isDark ? '#201E1B' : '#FFFDF8';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle inner padding border
+      ctx.save();
+      ctx.strokeStyle = isDark ? 'rgba(224, 122, 102, 0.28)' : 'rgba(199, 91, 70, 0.25)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([6, 6]);
+
+      // Vertical & horizontal midlines
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 0);
+      ctx.lineTo(w / 2, h);
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      // Diagonals (Mi Zi Ge 米字格)
+      ctx.strokeStyle = isDark ? 'rgba(224, 122, 102, 0.16)' : 'rgba(199, 91, 70, 0.16)';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w, h);
+      ctx.moveTo(w, 0);
+      ctx.lineTo(0, h);
+      ctx.stroke();
+      ctx.restore();
+
+      // Ghost trace template
+      if (document.getElementById('traceToggle').checked) {
+        ctx.save();
+        ctx.font = `500 ${Math.round(w * 0.72)}px "Noto Sans SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isDark ? 'rgba(237, 232, 224, 0.13)' : 'rgba(42, 39, 36, 0.11)';
+        ctx.fillText(state.activeWriteChar, w / 2, h / 2 + w * 0.03);
+        ctx.restore();
+      }
+    }
+
+    function redrawCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width || 320;
+      const h = rect.height || 320;
+      drawMiZiGeGrid(w, h);
+
+      state.strokes.forEach(stroke => {
+        if (stroke.points.length < 1) return;
+        ctx.save();
+        ctx.strokeStyle = stroke.color;
+        ctx.fillStyle = stroke.color;
+        ctx.lineWidth = stroke.size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (stroke.points.length === 1) {
+          ctx.beginPath();
+          ctx.arc(stroke.points[0].x, stroke.points[0].y, stroke.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            const prev = stroke.points[i - 1];
+            const curr = stroke.points[i];
+            const midX = (prev.x + curr.x) / 2;
+            const midY = (prev.y + curr.y) / 2;
+            ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+          }
+          const last = stroke.points[stroke.points.length - 1];
+          ctx.lineTo(last.x, last.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      const pos = getPointerPos(e);
+      const effectiveColor = (state.theme === 'dark' && state.inkColor === '#2A2724') ? '#EDE8E0' : state.inkColor;
+      currentStroke = { color: effectiveColor, size: state.brushSize, points: [pos] };
+      state.strokes.push(currentStroke);
+      redrawCanvas();
+      markRoadmap('write');
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      currentStroke.points.push(getPointerPos(e));
+      redrawCanvas();
+    });
+
+    function endDrawing() {
+      isDrawing = false;
+      currentStroke = null;
+    }
+
+    canvas.addEventListener('pointerup', endDrawing);
+    canvas.addEventListener('pointercancel', endDrawing);
+
+    function clearCanvas() {
+      state.strokes = [];
+      redrawCanvas();
+    }
+
+    function undoStroke() {
+      state.strokes.pop();
+      redrawCanvas();
+    }
+
+    function setBrushSize(size) {
+      state.brushSize = size;
+      document.querySelectorAll('.btn-brush').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.size) === size);
+      });
+    }
+
+    function setInkColor(color, btnEl) {
+      state.inkColor = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    document.getElementById('traceToggle').addEventListener('change', redrawCanvas);
+
+    function renderCharStrip() {
+      const strip = document.getElementById('charStrip');
+      strip.innerHTML = '';
+      WRITING_CHARS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'char-chip' + (item.zh === state.activeWriteChar ? ' active' : '');
+        btn.innerHTML = `<span class="zh">${item.zh}</span><span>${item.ru}</span>`;
+        btn.onclick = () => selectWriteChar(item.zh);
+        strip.appendChild(btn);
+      });
+    }
+
+    function selectWriteChar(zh) {
+      state.activeWriteChar = zh;
+      const info = WRITING_CHARS.find(c => c.zh === zh) || WRITING_CHARS[0];
+      document.getElementById('wrBigZh').textContent = info.zh;
+      document.getElementById('wrPy').textContent = info.py;
+      document.getElementById('wrRu').textContent = info.ru;
+      const strokeWord = info.strokes === 1 ? 'черта' : (info.strokes < 5 ? 'черты' : 'черт');
+      document.getElementById('wrStrokes').textContent = `${info.strokes} ${strokeWord}`;
+      document.getElementById('wrStory').textContent = info.story;
+
+      renderCharStrip();
+      clearCanvas();
+      initHanziWriter(info.zh);
+    }
+
+    function speakWritingChar(btn) {
+      speakChinese(state.activeWriteChar, btn);
+    }
+
+    function initHanziWriter(char) {
+      const box = document.getElementById('hanziWriterBox');
+      const status = document.getElementById('hwStatus');
+      box.innerHTML = '';
+
+      if (typeof window.HanziWriter === 'undefined') {
+        box.innerHTML = `
+          <div class="hw-fallback">
+            <div class="zh" style="font-size:96px; color:var(--primary); line-height:1.1; margin-bottom:10px;">${char}</div>
+            <div>Анимация черт требует подключения к интернету (CDN Hanzi Writer).<br>Свободная пропись слева полностью работает офлайн!</div>
+          </div>`;
+        status.textContent = 'Офлайн-режим: используй трафарет в сетке Мицзыгэ слева.';
+        hanziWriterInstance = null;
+        return;
+      }
+
+      const size = Math.min(box.clientWidth || 280, 300);
+      const isDark = state.theme === 'dark';
+
+      try {
+        hanziWriterInstance = window.HanziWriter.create(box, char, {
+          width: size,
+          height: size,
+          padding: 18,
+          showOutline: true,
+          strokeAnimationSpeed: 1.1,
+          delayBetweenStrokes: 260,
+          strokeColor: isDark ? '#EDE8E0' : '#2A2724',
+          outlineColor: isDark ? '#443F38' : '#DDD6C9',
+          radicalColor: '#3B6D5C',
+          highlightColor: '#C75B46',
+          drawingWidth: 16
+        });
+        status.textContent = 'Нажми «Показать порядок черт» или проверь себя прямо здесь.';
+      } catch (e) {
+        box.innerHTML = `<div class="hw-fallback">Не удалось загрузить анимацию для «${char}».</div>`;
+        hanziWriterInstance = null;
+      }
+    }
+
+    function animateHanzi() {
+      if (!hanziWriterInstance) {
+        initHanziWriter(state.activeWriteChar);
+        if (!hanziWriterInstance) return;
+      }
+      document.getElementById('hwStatus').textContent = 'Смотри, в каком направлении идут черты...';
+      hanziWriterInstance.animateCharacter({
+        onComplete: () => {
+          document.getElementById('hwStatus').textContent = 'Готово! Теперь попробуй повторить слева или нажми «Проверить себя».';
+        }
+      });
+    }
+
+    function startHanziQuiz() {
+      if (!hanziWriterInstance) {
+        initHanziWriter(state.activeWriteChar);
+        if (!hanziWriterInstance) return;
+      }
+      document.getElementById('hwStatus').textContent = 'Проводи черты по очереди прямо в этом окне!';
+      hanziWriterInstance.quiz({
+        onMistake: () => {
+          document.getElementById('hwStatus').textContent = 'Чуть иначе — попробуй провести черту в правильном направлении (подсказка мигнёт).';
+        },
+        onCorrectStroke: (data) => {
+          const left = data.strokesRemaining;
+          document.getElementById('hwStatus').textContent = left > 0
+            ? `Отлично! Осталось черт: ${left}.`
+            : 'Превосходно! Иероглиф написан в правильном порядке!';
+        },
+        onComplete: () => {
+          markRoadmap('write');
+          document.getElementById('hwStatus').textContent = '✓ Идеально! Все черты в верном порядке.';
+        }
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.activeTab === 'write') {
+        setupCanvasDPI();
+        redrawCanvas();
+      }
+    });
+
+    /* ================================================================
+       8. INTERACTIVE MULTI-MODE QUIZ
+       ================================================================ */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildTranslateQuestion(word) {
+      const distractors = shuffle(VOCABULARY.filter(w => w.id !== word.id))
+        .slice(0, 3)
+        .map(w => w.ru);
+      return {
+        type: 'translate',
+        zh: word.zh,
+        py: word.py,
+        answer: word.ru,
+        options: shuffle([word.ru, ...distractors]),
+        explain: `${word.zh} (${word.py}) переводится как «${word.ru}».`
+      };
+    }
+
+    function buildListenQuestion(item) {
+      return {
+        type: 'listen',
+        zh: item.zh,
+        py: item.py,
+        answer: item.py,
+        options: shuffle(item.options),
+        explain: `Прозвучало слово «${item.zh}» — ${item.py} (${item.meaning}).`
+      };
+    }
+
+    function buildSentenceQuestion(item) {
+      const indexed = item.blocks.map((b, idx) => ({ ...b, origIdx: idx }));
+      let shuffled = shuffle(indexed);
+      // Ensure it is visibly shuffled when length > 2
+      if (shuffled.every((b, idx) => b.origIdx === idx) && shuffled.length > 2) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+      return {
+        type: 'sentence',
+        ru: item.ru,
+        correctBlocks: item.blocks,
+        shuffledBlocks: shuffled,
+        answerText: item.blocks.map(b => b.zh).join(''),
+        note: item.note
+      };
+    }
+
+    function startQuiz(mode) {
+      state.quizMode = mode;
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizStreak = 0;
+      state.quizAnswered = false;
+      state.sbSelectedIndices = [];
+
+      document.querySelectorAll('#quizModePills .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+
+      const tPool = shuffle(VOCABULARY).map(buildTranslateQuestion);
+      const lPool = shuffle(LISTEN_QUIZ_BANK).map(buildListenQuestion);
+      const sPool = shuffle(SENTENCE_QUIZ_BANK).map(buildSentenceQuestion);
+
+      if (mode === 'translate') {
+        state.quizQuestions = tPool.slice(0, 8);
+      } else if (mode === 'listen') {
+        state.quizQuestions = lPool.slice(0, 8);
+      } else if (mode === 'sentence') {
+        state.quizQuestions = sPool.slice(0, 7);
+      } else {
+        // Mixed: 3 translate + 3 listen + 3 sentence = 9 balanced questions
+        state.quizQuestions = shuffle([
+          ...tPool.slice(0, 3),
+          ...lPool.slice(0, 3),
+          ...sPool.slice(0, 3)
+        ]);
+      }
+
+      updateQuizStatsUI();
+      renderQuizQuestion();
+    }
+
+    function updateQuizStatsUI() {
+      document.getElementById('quizScore').textContent = state.quizScore;
+      document.getElementById('quizStreak').textContent = state.quizStreak;
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quizContainer');
+      const total = state.quizQuestions.length;
+
+      if (state.quizIndex >= total) {
+        const pct = Math.round((state.quizScore / total) * 100);
+        let msg = 'Отличный старт! Чем чаще тренируешься, тем легче узнаются тоны и слова.';
+        if (pct >= 85) msg = 'Блестящий результат! У тебя уже отлично работает чутьё языка.';
+        else if (pct >= 60) msg = 'Хорошая работа! Пара повторений — и будет 100%.';
+
+        container.innerHTML = `
+          <div class="quiz-summary">
+            <div class="quiz-score-ring">
+              <strong>${state.quizScore}/${total}</strong>
+              <span>${pct}%</span>
+            </div>
+            <h2 style="margin-bottom:8px;">Раунд завершён!</h2>
+            <p style="color:var(--text-muted); max-width:440px; margin:0 auto 22px;">${msg}</p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="startQuiz('${state.quizMode}')">Пройти ещё раз</button>
+              <button class="btn btn-secondary" onclick="switchTab('cards')">Повторить карточки</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = state.quizQuestions[state.quizIndex];
+      state.quizAnswered = false;
+      state.sbSelectedIndices = [];
+      const progressPct = Math.round((state.quizIndex / total) * 100);
+
+      let typeLabel = 'Иероглиф → Перевод';
+      if (q.type === 'listen') typeLabel = 'Аудирование → Пиньинь';
+      if (q.type === 'sentence') typeLabel = 'Конструктор фразы';
+
+      let bodyHtml = '';
+
+      if (q.type === 'translate') {
+        bodyHtml = `
+          <div class="quiz-prompt">
+            <div class="quiz-prompt-label">Выбери правильный перевод иероглифа:</div>
+            <div class="quiz-big-zh">${q.zh}</div>
+            <button class="audio-btn" onclick="speakChinese('${q.zh}', this)">🔊 Послушать подсказку</button>
+          </div>
+          <div class="quiz-options">
+            ${q.options.map((opt, idx) => `
+              <button class="quiz-opt" data-idx="${idx}" onclick="answerChoice(${idx})">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'listen') {
+        bodyHtml = `
+          <div class="quiz-prompt">
+            <div class="quiz-prompt-label">Послушай запись и выбери верный пиньинь с тонами:</div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:16px 0 8px;">
+              <button class="btn btn-primary" onclick="speakChinese('${q.zh}', this, 0.95)">🔊 Послушать</button>
+              <button class="btn btn-secondary" onclick="speakChinese('${q.zh}', this, 0.65)">🐢 Медленно</button>
+            </div>
+          </div>
+          <div class="quiz-options">
+            ${q.options.map((opt, idx) => `
+              <button class="quiz-opt" style="font-size:19px;" data-idx="${idx}" onclick="answerChoice(${idx})">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'sentence') {
+        bodyHtml = `
+          <div class="quiz-prompt" style="margin-bottom:16px;">
+            <div class="quiz-prompt-label">Собери китайскую фразу из блоков ниже:</div>
+            <div class="quiz-ru-phrase">«${q.ru}»</div>
+          </div>
+          <div class="sb-answer-zone" id="sbAnswerZone">
+            <span class="sb-placeholder">Нажимай на слова ниже, чтобы выстроить предложение по порядку...</span>
+          </div>
+          <div class="sb-bank" id="sbBank"></div>
+          <div class="sb-actions">
+            <button class="btn btn-secondary btn-sm" id="sbClearBtn" onclick="clearSentenceBuilder()">Очистить</button>
+            <button class="btn btn-primary btn-sm" id="sbCheckBtn" onclick="checkSentenceBuilder()">Проверить фразу</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" style="width:${progressPct}%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="quiz-type-tag">${typeLabel}</span>
+          <span style="font-size:13px; color:var(--text-muted); font-weight:600;">Вопрос ${state.quizIndex + 1} из ${total}</span>
+        </div>
+        ${bodyHtml}
+        <div class="quiz-feedback-box" id="quizFeedbackBox">
+          <div id="quizFeedbackText"></div>
+          <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">Дальше →</button>
+        </div>
+      `;
+
+      if (q.type === 'sentence') {
+        renderSentenceBuilder();
+      }
+    }
+
+    function answerChoice(optIdx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+
+      const q = state.quizQuestions[state.quizIndex];
+      const chosen = q.options[optIdx];
+      const isCorrect = chosen === q.answer;
+
+      document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.options[idx] === q.answer) btn.classList.add('is-correct');
+        else if (idx === optIdx) btn.classList.add('is-wrong');
+      });
+
+      finishQuizStep(isCorrect, q.explain);
+    }
+
+    function renderSentenceBuilder() {
+      const q = state.quizQuestions[state.quizIndex];
+      const zone = document.getElementById('sbAnswerZone');
+      const bank = document.getElementById('sbBank');
+
+      if (!state.sbSelectedIndices.length) {
+        zone.innerHTML = '<span class="sb-placeholder">Нажимай на слова ниже, чтобы выстроить предложение по порядку...</span>';
+      } else {
+        zone.innerHTML = '';
+        state.sbSelectedIndices.forEach((bankIdx, pos) => {
+          const b = q.shuffledBlocks[bankIdx];
+          const tile = document.createElement('button');
+          tile.className = 'word-tile';
+          tile.disabled = state.quizAnswered;
+          tile.innerHTML = `<span class="tile-zh">${b.zh}</span><span class="tile-py">${b.py}</span>`;
+          tile.onclick = () => {
+            if (state.quizAnswered) return;
+            state.sbSelectedIndices.splice(pos, 1);
+            renderSentenceBuilder();
+          };
+          zone.appendChild(tile);
+        });
+      }
+
+      bank.innerHTML = '';
+      q.shuffledBlocks.forEach((b, bankIdx) => {
+        const isUsed = state.sbSelectedIndices.includes(bankIdx);
+        const tile = document.createElement('button');
+        tile.className = 'word-tile' + (isUsed ? ' used' : '');
+        tile.disabled = state.quizAnswered || isUsed;
+        tile.innerHTML = `<span class="tile-zh">${b.zh}</span><span class="tile-py">${b.py}</span>`;
+        tile.onclick = () => {
+          if (state.quizAnswered) return;
+          state.sbSelectedIndices.push(bankIdx);
+          speakChinese(b.zh);
+          renderSentenceBuilder();
+        };
+        bank.appendChild(tile);
+      });
+    }
+
+    function clearSentenceBuilder() {
+      if (state.quizAnswered) return;
+      state.sbSelectedIndices = [];
+      renderSentenceBuilder();
+    }
+
+    function checkSentenceBuilder() {
+      if (state.quizAnswered) return;
+      const q = state.quizQuestions[state.quizIndex];
+      if (!state.sbSelectedIndices.length) return;
+
+      state.quizAnswered = true;
+      const builtText = state.sbSelectedIndices.map(i => q.shuffledBlocks[i].zh).join('');
+      const isCorrect = builtText === q.answerText;
+
+      const zone = document.getElementById('sbAnswerZone');
+      zone.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      document.getElementById('sbClearBtn').disabled = true;
+      document.getElementById('sbCheckBtn').disabled = true;
+      renderSentenceBuilder();
+
+      const fullPinyin = q.correctBlocks.map(b => b.py).join(' ');
+      const explain = isCorrect
+        ? `${q.answerText} (${fullPinyin}). ${q.note}`
+        : `Правильный порядок: <strong>${q.answerText}</strong> (${fullPinyin}). ${q.note}`;
+
+      speakChinese(q.answerText);
+      finishQuizStep(isCorrect, explain);
+    }
+
+    function finishQuizStep(isCorrect, explainHtml) {
+      if (isCorrect) {
+        state.quizScore++;
+        state.quizStreak++;
+      } else {
+        state.quizStreak = 0;
+      }
+      updateQuizStatsUI();
+
+      if (state.quizIndex >= 2) {
+        markRoadmap('quiz');
+      }
+
+      const box = document.getElementById('quizFeedbackBox');
+      const txt = document.getElementById('quizFeedbackText');
+      box.className = 'quiz-feedback-box show ' + (isCorrect ? 'ok' : 'err');
+      txt.innerHTML = (isCorrect ? '<strong>✓ Верно!</strong> ' : '<strong>✕ Не совсем.</strong> ') + explainHtml;
+    }
+
+    function nextQuizQuestion() {
+      state.quizIndex++;
+      renderQuizQuestion();
+      const q = state.quizQuestions[state.quizIndex];
+      if (q && q.type === 'listen') {
+        speakChinese(q.zh, null, 0.92);
+      }
+    }
+
+    /* ================================================================
+       9. INITIALIZATION
+       ================================================================ */
+    function initApp() {
+      loadState();
+      applyTheme();
+      setAudioEngine(state.audioEngine || 'auto');
+      updateHeaderStats();
+      renderRoadmap();
+
+      // Init Tones
+      renderSyllablePills();
+      renderToneCards();
+
+      // Init Flashcards
+      renderFcCategories();
+      rebuildDeck();
+
+      // Init Writing
+      renderCharStrip();
+      selectWriteChar('一');
+
+      // Init Quiz
+      startQuiz('mixed');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
