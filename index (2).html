@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>HSK 1 Standard Course — Интерактивный учебник (Уроки 1–9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('start')">
+        <div class="seal">汉</div>
+        <div>
+          <div class="brand-title">HSK 1 Standard Course</div>
+          <div class="brand-sub">Интерактивный учебник · Уроки 1–9</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" title="Пройдено уроков учебника">
+          <div class="progress-dot"></div>
+          <span>Уроки:</span>
+          <strong id="headerLessonCount">0 / 9</strong>
+        </div>
+        <div class="progress-pill" title="Выполнено разделов тетради">
+          <span>Тетрадь:</span>
+          <strong id="headerWbCount">0 / 16</strong>
+        </div>
+        <div class="progress-pill" title="Выучено карточек слов">
+          <span>Слова:</span>
+          <strong id="headerKnownCount">0 / 104</strong>
+        </div>
+        <button class="icon-btn" id="soundPanelToggle" title="Настройки озвучки" aria-label="Настройки озвучки">🔊</button>
+        <button class="icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить светлую и тёмную тему">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sound Engine Settings Panel -->
+  <div class="sound-panel" id="soundPanel">
+    <div class="sound-panel-inner">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">Источник озвучки:</strong>
+        <div class="pill-group" id="audioEnginePills">
+          <button class="pill-btn active" data-engine="auto" onclick="selectAudioEngine('auto')">Авто</button>
+          <button class="pill-btn" data-engine="youdao" onclick="selectAudioEngine('youdao')">Youdao (онлайн)</button>
+          <button class="pill-btn" data-engine="google" onclick="selectAudioEngine('google')">Google (онлайн)</button>
+          <button class="pill-btn" data-engine="browser" onclick="selectAudioEngine('browser')">Браузер (офлайн)</button>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-accent-soft btn-sm" onclick="document.getElementById('mp3FilesInput').click()">📂 Подключить MP3 учебника</button>
+        <input type="file" id="mp3FilesInput" accept=".mp3,audio/mpeg" multiple style="display:none;" onchange="handleMp3Import(event)" />
+        <button class="btn btn-primary btn-sm" onclick="testSoundEngine(this)">🔊 Проверить «你好»</button>
+        <button class="btn btn-secondary btn-sm" onclick="toggleSoundPanel(false)">Скрыть</button>
+      </div>
+      <div class="sound-status-line">
+        <span id="soundDiagText">Режим «Авто»: живой китайский онлайн-голос (Youdao), при сбое — Google TTS или голос браузера.</span>
+        <span id="soundLastResult"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step-by-step Navigation -->
+  <nav class="nav-wrap" aria-label="Разделы сайта">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="start" role="tab" aria-selected="true">
+        <span class="tab-num">0</span> Старт
+      </button>
+      <button class="nav-tab" data-tab="phonetics" role="tab" aria-selected="false">
+        <span class="tab-num">1</span> Фонетика
+      </button>
+      <button class="nav-tab" data-tab="textbook" role="tab" aria-selected="false">
+        <span class="tab-num">2</span> Учебник (1–9)
+      </button>
+      <button class="nav-tab" data-tab="workbook" role="tab" aria-selected="false">
+        <span class="tab-num">3</span> Тетрадь (1–15)
+      </button>
+      <button class="nav-tab" data-tab="cards" role="tab" aria-selected="false">
+        <span class="tab-num">4</span> Слова <span class="nav-due-badge" id="navDueBadge">0</span>
+      </button>
+      <button class="nav-tab" data-tab="write" role="tab" aria-selected="false">
+        <span class="tab-num">5</span> Прописи
+      </button>
+      <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">
+        <span class="tab-num">6</span> Квиз
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== 0. START ==================== -->
+    <section id="tab-start" class="section active">
+      <div class="hero-card">
+        <div class="hero-watermark">汉语</div>
+        <div class="hero-badge">Интерактивный спутник учебника HSK 1</div>
+        <h1>Китайский с полного нуля по программе Standard Course HSK 1</h1>
+        <p>
+          Весь учебник (Уроки 1–9) перенесён в один удобный интерфейс: живая фонетика и таблицы пиньиня,
+          все 27 диалогов с озвучкой и ролевой игрой, грамматика, прописи в сетке «Мицзыгэ», карточки с повторением и квиз строго по пройденным урокам.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchTab('textbook')">Открыть Учебник (Уроки 1–9) →</button>
+          <button class="btn btn-soft" onclick="switchTab('workbook')">📝 Рабочая тетрадь (Уроки 1–15 + Экзамен)</button>
+          <button class="btn btn-secondary" onclick="switchTab('phonetics')">Шаг 1: Фонетика</button>
+          <button class="audio-btn" onclick="speakChinese('你好，欢迎学习汉语！', this)">🔊 Послушать приветствие</button>
+        </div>
+      </div>
+
+      <div class="start-due-banner" id="startDueBanner">
+        <div>
+          <strong style="font-size:15px; color:var(--primary);" id="startDueTitle">Сегодня к повторению: 0 слов</strong>
+          <div style="font-size:13.5px; color:var(--text-muted);" id="startDueDesc">Интервальное повторение (SM-2) бережёт память — достаточно 5 минут в день.</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openDueReview()">Повторить сейчас →</button>
+      </div>
+
+      <h2 class="section-heading">3 основы, чтобы сразу понимать язык</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">声调</span>
+            <span class="pillar-tag">Основа 1</span>
+          </div>
+          <h3>Пиньинь и 4 тона</h3>
+          <p>
+            Слог состоит из инициали, финали и тона. В китайском высота и движение голоса меняют смысл слова — поэтому учебник начинает именно с фонетики.
+          </p>
+          <div class="pillar-example">
+            <strong>mā</strong> (мама) · <strong>má</strong> (конопля) · <strong>mǎ</strong> (лошадь) · <strong>mà</strong> (ругать)
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">汉字</span>
+            <span class="pillar-tag">Основа 2</span>
+          </div>
+          <h3>Черты, ключи и порядок</h3>
+          <p>
+            Иероглифы собираются из базовых черт и ключей-подсказок (氵 вода, 讠 речь, 口 рот, 钅 металл). В уроках 1–9 ты освоишь 34 базовых знака.
+          </p>
+          <div class="pillar-example">
+            <span class="zh">讠</span> (речь) + <span class="zh">青</span> = <strong class="zh">请</strong> (пожалуйста)
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-zh">语法</span>
+            <span class="pillar-tag">Основа 3</span>
+          </div>
+          <h3>Чёткий порядок слов</h3>
+          <p>
+            Нет падежей, родов и спряжений! Главное — ставить слова на свои места: <em>Кто + Когда + Где + Действие + Что</em>.
+          </p>
+          <div class="pillar-example">
+            <span class="zh">我儿子在医院工作</span> = Мой сын работает в больнице
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Как заниматься: маршрут с нуля</h2>
+      <div class="roadmap-list" id="roadmapList">
+        <div class="roadmap-item" id="rm-phonetics">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-phonetics">1</div>
+            <div>
+              <div class="roadmap-title">Разберись с тонами, инициалями и финалями</div>
+              <div class="roadmap-desc">Послушай 4 тона, загляни в таблицы звуков из 1–2 уроков и попробуй угадать пару тонов на слух.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('phonetics')">Открыть фонетику →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-textbook">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-textbook">2</div>
+            <div>
+              <div class="roadmap-title">Пройди Урок 1 в интерактивном учебнике</div>
+              <div class="roadmap-desc">Внутри каждого урока 6 разделов ровно как в книге: Слова, Диалоги, Грамматика, Фонетика, Иероглифы и Зачёт.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('textbook')">Открыть учебник →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-cards">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-cards">3</div>
+            <div>
+              <div class="roadmap-title">Закрепи первые слова по карточкам</div>
+              <div class="roadmap-desc">Выбери нужный урок в фильтре и нажимай «Знаю» или «Повторить» — трудные слова вернутся сами.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('cards')">Открыть карточки →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-write">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-write">4</div>
+            <div>
+              <div class="roadmap-title">Напиши первые иероглифы в сетке Мицзыгэ</div>
+              <div class="roadmap-desc">34 базовых знака из уроков 1–9 с трафаретом, анимацией порядка черт и интерактивной проверкой.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('write')">Открыть прописи →</button>
+        </div>
+
+        <div class="roadmap-item" id="rm-quiz">
+          <div class="roadmap-left">
+            <div class="step-circle" id="rm-circle-quiz">5</div>
+            <div>
+              <div class="roadmap-title">Пройди итоговый квиз по выбранным урокам</div>
+              <div class="roadmap-desc">Выбирай конкретный урок или диапазон (1–3, 4–6, 7–9, 1–9) — никаких незнакомых слов не попадётся.</div>
+            </div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('quiz')">Запустить квиз →</button>
+        </div>
+      </div>
+
+      <div class="sound-note">
+        <div>
+          <strong>Озвучка:</strong> по умолчанию работает живой китайский голос онлайн (Youdao) с авто-резервом на Google TTS и голос браузера.
+          Переключить источник можно кнопкой <strong>🔊</strong> в правом верхнем углу.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="testSoundEngine(this)">🔊 Проверить звук</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleSoundPanel(true)">Настроить голос</button>
+        </div>
+      </div>
+
+      <div class="backup-bar">
+        <span>Прогресс сохраняется автоматически в этом браузере. Можно перенести его между ноутбуком и телефоном:</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="exportProgress()">⬇ Сохранить прогресс</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">⬆ Загрузить прогресс</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importProgress(event)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. PHONETICS LAB ==================== -->
+    <section id="tab-phonetics" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">🎵</div>
+        <div class="guide-content">
+          <h3>Фонетическая лаборатория HSK 1 (Уроки 1–8)</h3>
+          <p>
+            Здесь собрана вся фонетика из первой части учебника: 4 тона, таблицы инициалей и финалей с русскими подсказками,
+            различение сложных пар звуков (j/q/x, z/c/s, zh/ch/sh/r, придыхательные) и эталонные сочетания тонов.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="pill-group" id="phoneticsSubPills">
+          <button class="pill-btn active" data-sub="tones" onclick="setPhoneticsSub('tones')">Тоны и слух</button>
+          <button class="pill-btn" data-sub="table" onclick="setPhoneticsSub('table')">Инициали и финали (Ур. 1–2)</button>
+          <button class="pill-btn" data-sub="contrasts" onclick="setPhoneticsSub('contrasts')">Сложные пары (Ур. 3–5)</button>
+          <button class="pill-btn" data-sub="collocations" onclick="setPhoneticsSub('collocations')">Сочетания тонов (Ур. 6–8)</button>
+        </div>
+
+        <div class="pill-group">
+          <button class="pill-btn active" id="speedNormal" onclick="setSpeechRate(0.94)">Обычно</button>
+          <button class="pill-btn" id="speedSlow" onclick="setSpeechRate(0.65)">Медленно</button>
+        </div>
+      </div>
+
+      <div id="phoneticsContent"></div>
+    </section>
+
+    <!-- ==================== 2. TEXTBOOK (HSK 1 LESSONS 1-9) ==================== -->
+    <section id="tab-textbook" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">📘</div>
+        <div class="guide-content">
+          <h3>Учебник Standard Course HSK 1 (Уроки 1–9)</h3>
+          <p>
+            Выбирай любой урок и проходи 6 вкладок по порядку: <strong>Слова → Диалоги → Грамматика → Фонетика → Иероглифы → Зачёт</strong>.
+            В диалогах есть режим <strong>«🎭 Ролевая игра»</strong>, а иероглифы открываются прямо в прописях.
+          </p>
+        </div>
+      </div>
+
+      <div class="tb-grid" id="tbLessonGrid"></div>
+      <div class="tb-view" id="tbLessonView"></div>
+    </section>
+
+    <!-- ==================== 3. WORKBOOK (HSK 1 LESSONS 1-15 + MODEL TEST) ==================== -->
+    <section id="tab-workbook" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">📝</div>
+        <div class="guide-content">
+          <h3>Рабочая тетрадь Standard Course HSK 1 (Уроки 1–15 + Пробный экзамен)</h3>
+          <p>
+            Полная интерактивная адаптация рабочей тетради: чтение слогов и заимствований (Ур. 1–2),
+            экзаменационные задания HSK 1 по чтению и аудированию, минимальные пары и сандхи, сортировка ключей (Ур. 7–15) и официальный пробный тест HSK 1!
+          </p>
+        </div>
+      </div>
+
+      <input type="file" id="wbMp3Input" accept=".mp3,audio/mpeg" multiple style="display:none;" onchange="WorkbookUI.handleWbMp3Import(event)" />
+      <div class="wb-grid" id="wbLessonGrid"></div>
+      <div class="tb-view" id="wbUnitView"></div>
+    </section>
+
+    <!-- ==================== 3. FLASHCARDS (ANKI SM-2 SRS) ==================== -->
+    <section id="tab-cards" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">🧠</div>
+        <div class="guide-content">
+          <h3>Умные карточки с интервальным повторением по датам (как в Anki)</h3>
+          <p>
+            Переверни карточку (клик или <strong>Пробел</strong>) и честно оцени, насколько легко вспомнил слово (клавиши <strong>1–4</strong>).
+            Алгоритм SM-2 сам назначит дату следующего повторения: трудные слова вернутся сегодня, а знакомые — через 1, 3, 7 и 18 дней.
+          </p>
+        </div>
+      </div>
+
+      <!-- SRS Dashboard -->
+      <div class="srs-dash" id="srsDashboard">
+        <div class="srs-stats-row">
+          <button class="srs-stat-box due-highlight" id="srsBoxDue" onclick="selectFcCategory('На сегодня')">
+            <div class="srs-stat-val" id="srsStatDue">0</div>
+            <div class="srs-stat-lbl">На сегодня</div>
+          </button>
+          <button class="srs-stat-box" onclick="selectFcCategory('Новые')">
+            <div class="srs-stat-val" id="srsStatNew">0</div>
+            <div class="srs-stat-lbl">Новые</div>
+          </button>
+          <button class="srs-stat-box learning-box" onclick="selectFcCategory('Трудные')">
+            <div class="srs-stat-val" id="srsStatLearning">0</div>
+            <div class="srs-stat-lbl">Изучаются</div>
+          </button>
+          <button class="srs-stat-box mastered-box" onclick="selectFcCategory('Все')">
+            <div class="srs-stat-val" id="srsStatMastered">0</div>
+            <div class="srs-stat-lbl">Закреплено (7+ дн.)</div>
+          </button>
+        </div>
+
+        <div class="srs-goal-box">
+          <div class="srs-goal-top">
+            <span>🔥 Серия: <strong id="srsStreakVal">0 дн.</strong></span>
+            <span>Сегодня: <strong id="srsTodayVal">0 / 15</strong></span>
+          </div>
+          <div class="srs-goal-track">
+            <div class="srs-goal-fill" id="srsGoalFill" style="width:0%"></div>
+          </div>
+          <div class="srs-goal-sub">
+            <span id="srsNextReviewInfo">Ближайшее: сегодня</span>
+            <button class="btn btn-soft btn-sm" style="padding:3px 9px; font-size:11.5px;" onclick="addNewCardsBatch(10)">+ 10 новых</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-toolbar">
+        <div class="pill-group" id="fcCategoryPills"></div>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <label class="toggle-label">
+            <input type="checkbox" id="showFrontPinyin" checked />
+            Пиньинь спереди
+          </label>
+          <button class="btn btn-secondary btn-sm" onclick="resetSrsProgress()">Сбросить SRS</button>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="fc-meta-row">
+          <span id="fcCounter">Карточка 1 из 104</span>
+          <span class="status-chip status-new" id="fcStatusChip">Новое слово</span>
+        </div>
+
+        <div class="flip-scene" id="flipScene" onclick="toggleFlip()">
+          <div class="flip-card" id="flipCard">
+            <div class="flip-face flip-front">
+              <span class="fc-cat-badge" id="fcCatBadge">Урок 1</span>
+              <div class="fc-front-zh" id="fcFrontZh">你好</div>
+              <div class="fc-front-py" id="fcFrontPy">nǐ hǎo</div>
+              <button class="audio-btn" id="fcFrontAudio" onclick="event.stopPropagation(); speakCurrentCard(this)">
+                🔊 Послушать слово
+              </button>
+              <div class="fc-hint">Нажми на карточку (или Пробел), чтобы увидеть перевод</div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div>
+                <div class="fc-back-top">
+                  <div class="fc-back-word">
+                    <span class="fc-back-zh" id="fcBackZh">你好</span>
+                    <span class="fc-back-py" id="fcBackPy">nǐ hǎo</span>
+                  </div>
+                  <button class="audio-btn" onclick="event.stopPropagation(); speakCurrentCard(this)">🔊 Слово</button>
+                </div>
+
+                <div class="fc-back-ru" id="fcBackRu">ты</div>
+                <div class="fc-mnemonic" id="fcMnemonic"></div>
+              </div>
+
+              <div class="fc-example">
+                <div>
+                  <div class="fc-ex-zh" id="fcExZh">你好！</div>
+                  <div class="fc-ex-py" id="fcExPy">Nǐ hǎo!</div>
+                  <div class="fc-ex-ru" id="fcExRu">Привет!</div>
+                </div>
+                <button class="audio-btn" onclick="event.stopPropagation(); speakCurrentExample(this)">🔊 Пример</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Anki SM-2 Rating Buttons -->
+        <div class="fc-srs-bar" id="fcSrsBar">
+          <button class="srs-rate-btn srs-rate-again" id="srsBtnAgain" onclick="rateCard('again')">
+            <span class="srs-rate-key">1</span>
+            <span class="srs-rate-title">Снова</span>
+            <span class="srs-rate-int" id="srsIntAgain">1 мин</span>
+          </button>
+          <button class="srs-rate-btn srs-rate-hard" id="srsBtnHard" onclick="rateCard('hard')">
+            <span class="srs-rate-key">2</span>
+            <span class="srs-rate-title">Трудно</span>
+            <span class="srs-rate-int" id="srsIntHard">10 мин</span>
+          </button>
+          <button class="srs-rate-btn srs-rate-good" id="srsBtnGood" onclick="rateCard('good')">
+            <span class="srs-rate-key">3</span>
+            <span class="srs-rate-title">Хорошо</span>
+            <span class="srs-rate-int" id="srsIntGood">1 дн.</span>
+          </button>
+          <button class="srs-rate-btn srs-rate-easy" id="srsBtnEasy" onclick="rateCard('easy')">
+            <span class="srs-rate-key">4</span>
+            <span class="srs-rate-title">Легко</span>
+            <span class="srs-rate-int" id="srsIntEasy">4 дн.</span>
+          </button>
+        </div>
+
+        <div class="fc-empty-cta" id="fcEmptyCta">
+          <button class="btn btn-primary btn-sm" onclick="addNewCardsBatch(10)">+ Взять 10 новых слов на сегодня</button>
+          <button class="btn btn-secondary btn-sm" onclick="selectFcCategory('Все')">Открыть все слова</button>
+        </div>
+
+        <div class="fc-browse-row">
+          <button class="btn btn-secondary btn-sm" onclick="prevCard()" title="Листать назад (←)">← Назад</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleFlip()" title="Перевернуть (Пробел)">↻ Перевернуть</button>
+          <button class="btn btn-secondary btn-sm" onclick="nextCard()" title="Листать вперёд (→)">Вперёд →</button>
+        </div>
+
+        <div class="fc-srs-note" id="fcSrsFeedback">
+          Оценивай карточку кнопками 1–4 — алгоритм SM-2 сам запланирует дату следующего повторения.
+        </div>
+      </div>
+
+      <div class="vocab-overview">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 class="section-heading" style="margin-bottom:0;">Карта памяти выбранного набора</h3>
+          <div style="font-size:12.5px; color:var(--text-muted); display:flex; gap:12px; flex-wrap:wrap;">
+            <span>● <span style="color:var(--accent)">Пора повторить</span></span>
+            <span>● <span style="color:var(--amber)">Изучается</span></span>
+            <span>● <span style="color:var(--primary)">Закреплено (7+ дн.)</span></span>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WRITING CANVAS ==================== -->
+    <section id="tab-write" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">✍️</div>
+        <div class="guide-content">
+          <h3>Прописи всех базовых иероглифов HSK 1 (52 знака · Уроки 1–15)</h3>
+          <p>
+            Обводи иероглиф в традиционной сетке <strong>Мицзыгэ (米字格)</strong> слева и проверяй точный порядок черт через <strong>Hanzi Writer</strong> справа.
+            Помни базовые правила: сверху вниз, слева направо, снаружи внутрь.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar" style="margin-bottom:12px;">
+        <div class="pill-group" id="writeLessonPills"></div>
+      </div>
+
+      <div class="char-strip" id="charStrip"></div>
+
+      <div class="writing-info">
+        <div class="writing-char-meta">
+          <div class="writing-big-zh" id="wrBigZh">一</div>
+          <div>
+            <div class="writing-title-line">
+              <span class="writing-py" id="wrPy">yī</span>
+              <span class="writing-ru" id="wrRu">один</span>
+              <span class="writing-strokes" id="wrStrokes">1 черта</span>
+            </div>
+            <div class="writing-story" id="wrStory"></div>
+          </div>
+        </div>
+        <button class="audio-btn" onclick="speakWritingChar(this)">🔊 Послушать</button>
+      </div>
+
+      <div class="writing-grid">
+        <div class="canvas-card">
+          <div class="canvas-card-header">
+            <h3>Пропись с сеткой Мицзыгэ (米字格)</h3>
+            <label class="toggle-label" style="font-size:12.5px;">
+              <input type="checkbox" id="traceToggle" checked />
+              Трафарет
+            </label>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="drawCanvas" width="320" height="320"></canvas>
+          </div>
+
+          <div class="canvas-tools">
+            <button class="btn btn-secondary btn-sm" onclick="undoStroke()">↶ Отменить</button>
+            <button class="btn btn-accent-soft btn-sm" onclick="clearCanvas()">✕ Очистить</button>
+
+            <div class="pill-group" style="padding:3px;">
+              <button class="pill-btn btn-brush" data-size="5" onclick="setBrushSize(5)">Тонко</button>
+              <button class="pill-btn btn-brush active" data-size="9" onclick="setBrushSize(9)">Средне</button>
+              <button class="pill-btn btn-brush" data-size="14" onclick="setBrushSize(14)">Кисть</button>
+            </div>
+
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="color-dot active" style="background:#2A2724;" data-color="#2A2724" onclick="setInkColor('#2A2724', this)" title="Тушь"></button>
+              <button class="color-dot" style="background:#3B6D5C;" data-color="#3B6D5C" onclick="setInkColor('#3B6D5C', this)" title="Нефрит"></button>
+              <button class="color-dot" style="background:#C75B46;" data-color="#C75B46" onclick="setInkColor('#C75B46', this)" title="Киноварь"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-card-header">
+            <h3>Анимация и проверка порядка черт</h3>
+            <span style="font-size:12px; color:var(--text-light);">Hanzi Writer</span>
+          </div>
+
+          <div id="hanziWriterBox">
+            <div class="hw-fallback">Загрузка анимации порядка черт...</div>
+          </div>
+
+          <div class="canvas-tools">
+            <button class="btn btn-primary btn-sm" id="hwAnimateBtn" onclick="animateHanzi()">▶ Показать порядок черт</button>
+            <button class="btn btn-soft btn-sm" id="hwQuizBtn" onclick="startHanziQuiz()">✎ Проверить себя</button>
+          </div>
+          <div class="hw-status" id="hwStatus">Нажми «Показать порядок черт», чтобы увидеть правильное написание.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUIZ ==================== -->
+    <section id="tab-quiz" class="section">
+      <div class="guide-banner">
+        <div class="guide-icon">✨</div>
+        <div class="guide-content">
+          <h3>Квиз строго по урокам учебника HSK 1 (1–9)</h3>
+          <p>
+            Сначала выбери диапазон уроков, которые ты уже прошёл, а затем режим: <strong>Смешанный</strong>,
+            <strong>Иероглиф → Перевод</strong>, <strong>Слух → Пиньинь</strong> или <strong>Собери фразу</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-top-bar">
+        <div class="pill-group" id="quizScopePills">
+          <button class="pill-btn active" data-scope="all" onclick="setQuizScope('all')">Все уроки (1–9)</button>
+          <button class="pill-btn" data-scope="1-3" onclick="setQuizScope('1-3')">Уроки 1–3</button>
+          <button class="pill-btn" data-scope="4-6" onclick="setQuizScope('4-6')">Уроки 4–6</button>
+          <button class="pill-btn" data-scope="7-9" onclick="setQuizScope('7-9')">Уроки 7–9</button>
+        </div>
+
+        <div class="quiz-stats">
+          <span class="stat-badge">Счёт: <strong id="quizScore">0</strong></span>
+          <span class="stat-badge">🔥 Серия: <strong id="quizStreak">0</strong></span>
+        </div>
+      </div>
+
+      <div class="quiz-top-bar" style="margin-bottom:18px;">
+        <div class="pill-group" id="quizModePills">
+          <button class="pill-btn active" data-mode="mixed" onclick="startQuiz('mixed')">Смешанный</button>
+          <button class="pill-btn" data-mode="translate" onclick="startQuiz('translate')">Иероглиф → Перевод</button>
+          <button class="pill-btn" data-mode="listen" onclick="startQuiz('listen')">Слух → Пиньинь</button>
+          <button class="pill-btn" data-mode="sentence" onclick="startQuiz('sentence')">Собери фразу</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- Floating Official Textbook Audio Player -->
+  <div class="mp3-player-bar" id="mp3PlayerBar" role="region" aria-label="Плеер аудио учебника">
+    <button class="btn btn-primary btn-sm" id="mp3BarPlayPause" onclick="toggleMp3Pause()" style="min-width:36px; padding:6px 10px;">⏸</button>
+    <button class="btn btn-secondary btn-sm" onclick="rewindMp3(-5)" title="Назад 5 сек" style="padding:6px 9px;">-5с</button>
+    <div class="mp3-bar-info" id="mp3BarTitle">01-1.mp3</div>
+    <input type="range" class="mp3-bar-seek" id="mp3BarSeek" min="0" max="100" value="0" oninput="seekMp3(this.value)" />
+    <span class="mp3-bar-time" id="mp3BarTime">0:00 / 0:00</span>
+    <button class="btn btn-secondary btn-sm" onclick="closeMp3Bar()" title="Закрыть плеер" style="padding:6px 9px;">✕</button>
+  </div>
+
+  <footer>
+    HSK 1 Standard Course · Учебник + Рабочая тетрадь (7 файлов). Прогресс сохраняется локально.
+  </footer>
+
+  <!-- External Stroke Animation Library (graceful offline fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
+
+  <!-- Project Modules (loaded in order — works via file:// without a server) -->
+  <script src="lessons_data.js"></script>
+  <script src="audio.js"></script>
+  <script src="workbook_data.js"></script>
+  <script src="workbook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
